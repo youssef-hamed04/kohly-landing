@@ -44,14 +44,14 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Bad request'); }
 });
 let timer;
-const watchers = ['content', 'scripts', 'assets', 'admin'].map(folder => watch(resolve(root, folder), { recursive: true }, () => {
+const watchers = ['content', 'scripts', 'assets'].map(folder => watch(resolve(root, folder), { recursive: true }, () => {
   clearTimeout(timer);
   timer = setTimeout(() => { if (!rebuild()) console.error('Rebuild failed; fix the content and save again.'); }, 150);
 }));
 server.on('error', error => { console.error(`Server failed: ${error.message}`); watchers.forEach(w => w.close()); process.exitCode = 1; });
 server.listen(8000, '127.0.0.1', () => {
-  console.log('Arabic: http://127.0.0.1:8000/\nEnglish: http://127.0.0.1:8000/en/\nDashboard: http://127.0.0.1:8000/admin/');
-  console.log('Watching content/, scripts/, assets/, admin/. Restart this command after editing dev.mjs.');
+  console.log('Arabic: http://127.0.0.1:8000/\nEnglish: http://127.0.0.1:8000/en/\nEdit content: node dashboard/dev.mjs');
+  console.log('Watching content/, scripts/, assets/. Restart this command after editing dev.mjs.');
 });
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => {
   clearTimeout(timer); watchers.forEach(w => w.close()); server.close();

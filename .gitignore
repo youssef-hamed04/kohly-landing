@@ -1,1 +1,7 @@
 _site/
+
+# Dashboard
+dashboard/node_modules/
+dashboard/.wrangler/
+dashboard/.dev.vars
+dashboard/src/ui-bundle.js

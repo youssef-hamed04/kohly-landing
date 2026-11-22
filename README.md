@@ -1,71 +1,123 @@
-﻿# أوربيتا — إدارة محتوى الموقع
+﻿# أوربيتا — الموقع ولوحة التحكم
 
-الموقع ثنائي اللغة (العربية والإنجليزية). تُدار النصوص والإعدادات من Sveltia CMS، ثم يبني Node.js الصفحات الثابتة في `_site/`. يلزم Node.js 22 أو أحدث، ولا توجد حزم npm لتثبيتها.
+الموقع ثنائي اللغة (العربية والإنجليزية). المحتوى كله في ملفات `content/`، ويبني Node.js الصفحات الثابتة في `_site/`، ثم ينشرها GitHub Actions على GitHub Pages عند كل تغيير في فرع `main`. يلزم Node.js 22 أو أحدث. الموقع نفسه لا يحتاج أي حزم npm.
 
-## الدخول إلى لوحة التحكم
+- الموقع: https://youssef-hamed04.github.io/kohly-landing/
+- لوحة التحكم: `https://orbita-dashboard.<اسم-حسابكم>.workers.dev` (يظهر الرابط بعد أول نشر للوحة؛ اكتبوه هنا)
 
-افتح `/admin/` داخل الموقع: [لوحة أوربيتا](https://youssef-hamed04.github.io/kohly-landing/admin/).
+## لوحة التحكم
 
-1. يجب أن يكون لحسابك على GitHub حق الكتابة في مستودع `youssef-hamed04/kohly-landing`.
-2. أنشئ **Fine-grained personal access token** من إعدادات GitHub ← Developer settings ← Personal access tokens.
-3. في Repository access اختر **Only select repositories** وحدد هذا المستودع فقط. في Repository permissions امنح **Contents: Read and write**. تُضاف Metadata للقراءة تلقائيًا؛ لا تحتاج صلاحية Pull requests لهذا الإعداد.
-4. اضغط **Sign In with Token** في اللوحة وأدخل الرمز. لا تضع الرمز في ملفات المشروع ولا تشاركه مع الفريق؛ لكل شخص رمزه الخاص.
+لوحة عربية لتعديل كل محتوى الموقع. الدخول بالبريد الإلكتروني: تكتب بريدك فيصلك كود من Cloudflare. لا يدخل إلا من أُضيف بريده في إعدادات Cloudflare Access.
 
-بعد الحفظ من لوحة الموقع، تُحفظ التغييرات في فرع `main` ويُنشر الموقع تلقائيًا خلال نحو دقيقتين عبر GitHub Actions (الملف `.github/workflows/deploy.yml`). إذا لم تظهر التغييرات، راجع نتيجة التشغيل في تبويب Actions في المستودع.
+الأقسام:
 
-## ما الذي تعدله الأقسام؟
+- **الهوية والشعار:** اسم الشركة، اسم الشعار المكتوب، صورة الشعار، الأيقونات.
+- **الألوان:** ألوان الموقع الثمانية. تتغير في الصفحتين وفي مشهد الثري دي.
+- **الصفحة الرئيسية:** العنوان الرئيسي، القائمة، عناوين الأقسام، خطوات طريقة العمل، أسفل الصفحة.
+- **الخدمات:** إضافة وحذف وترتيب. كل خدمة تظهر في قسم الخدمات وكقمر في المدار بنفس الترتيب.
+- **المشاريع:** صورة ورابط واسم وتصنيف. حذف كل المشاريع يخفي قسم الأعمال.
+- **التواصل والنموذج:** البريد، واتساب، روابط التواصل الاجتماعي، رابط استقبال النموذج، نصوص النموذج ورسائله.
+- **البحث والمشاركة:** عنوان الصفحة ووصفها في جوجل، صورة المشاركة، رابط الموقع.
+- **نصوص إضافية:** نصوص قارئ الشاشة، مشهد الثري دي، صفحة 404.
 
-- **إعدادات الموقع:** رابط الموقع الأساسي، اسم الشعار وصورته، أيقونات المتصفح والتطبيق والمؤسسة، الألوان، البريد وواتساب، روابط الشبكات الاجتماعية ورابط استقبال النموذج. هذه إعدادات مشتركة بين اللغتين. بدون صورة شعار يظهر الرمز الحالي واسم الشعار النصي. اترك رابط النموذج فارغًا لفتح تطبيق بريد الزائر؛ أو أدخل رابط خدمة مثل Formspree.
-- **نصوص الصفحات:** اختر العربية أو الإنجليزية وعدّل مجموعات القائمة، المقدمة، عناوين الأقسام، خطوات العمل، التواصل، حقول النموذج ورسائله، التذييل، بيانات البحث والمشاركة وصفحة 404. قوائم أسطر العنوان والخطوات قابلة للإضافة والترتيب.
-- **الخدمات:** أضف خدمة أو احذفها أو اسحبها لتغيير ترتيبها. لكل خدمة معرّف رابط فريد وأيقونة مشتركان بين اللغتين، وعنوان ووصف ووسوم واسم مختصر للنموذج مترجمة. تتبع الخدمات المدارية ترتيب صفوف الخدمات تلقائيًا.
-- **المشاريع:** أضف الصور والروابط الاختيارية والعنوان والتصنيف والوصف البديل باللغتين. بدون صورة يظهر النص المؤقت. حذف كل المشاريع يخفي قسم الأعمال وروابطه.
+كل نص له خانتان: العربية والإنجليزية. بعد التعديل اضغط **حفظ ونشر**. يظهر التعديل على الموقع خلال دقيقتين تقريبًا، وشريط الحفظ يخبرك عند اكتمال النشر.
 
-اكتب رقم واتساب الدولي بأرقام فقط، مثل `201000000000`، ثم اكتب صيغة العرض بشكل مستقل. معرّفات الخدمات تستخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطات، ويجب ألا تتكرر أو تطابق معرّفات أقسام الصفحة.
+لو حفظ شخص آخر تعديلات على نفس المحتوى بعد ما فتحت اللوحة، ترفض اللوحة الحفظ وتطلب إعادة التحميل، حتى لا يضيع تعديل أحد.
 
-## التعديل محليًا
+الصور: PNG أو JPEG أو WebP أو GIF أو SVG، بحد أقصى 3 ميجابايت بعد المعالجة (SVG: 512 كيلوبايت). صور المشاريع تُحوَّل إلى WebP وتُصغَّر إلى 1600 بكسل تلقائيًا. الشعار والأيقونات وصورة المشاركة تبقى كما رُفعت.
 
-من مجلد المشروع شغّل:
+## التعديل على الجهاز
+
+لتعديل المحتوى بدون إنترنت وبدون Cloudflare:
+
+```sh
+node dashboard/dev.mjs
+```
+
+افتح `http://127.0.0.1:8787/`. الحفظ هنا يكتب في `content/` و`assets/uploads/` على جهازك فقط.
+
+لمعاينة الموقع نفسه:
 
 ```sh
 node scripts/dev.mjs
 ```
 
-افتح `http://127.0.0.1:8000/admin/` في **Chrome أو Edge**، واختر **Work with Local Repository** ثم اختر مجلد المشروع نفسه. لا تحتاج رمز GitHub في الوضع المحلي. احفظ التغييرات؛ يعيد الخادم البناء تلقائيًا، ثم حدّث صفحة المعاينة:
+افتح `http://127.0.0.1:8000/` للعربية و`http://127.0.0.1:8000/en/` للإنجليزية. يعيد الخادم البناء عند أي تغيير؛ حدّث الصفحة.
 
-- العربية: `http://127.0.0.1:8000/`
-- الإنجليزية: `http://127.0.0.1:8000/en/`
+للنشر بعد التعديل على الجهاز:
 
-الحفظ المحلي يغيّر ملفات جهازك فقط؛ النشر يتطلب مراجعة هذه الملفات ودفعها إلى المستودع. أعد تشغيل الأمر إذا عدّلت `scripts/dev.mjs` نفسه. تحتاج لوحة التحكم اتصالًا بالإنترنت لتحميل Sveltia من CDN.
+```sh
+git pull
+git add -A
+git commit -m "وصف التعديل"
+git push
+```
 
-## أماكن الملفات وتغيير النطاق
+نفّذ `git pull` أولًا دائمًا، لأن الحفظ من لوحة التحكم يضيف commits على GitHub.
 
-- `content/settings.json`: الإعدادات المشتركة.
+## إعداد لوحة التحكم على Cloudflare (مرة واحدة)
+
+اللوحة Worker على Cloudflare (الخطة المجانية)، وأمامها Cloudflare Access للدخول بالبريد. عند الحفظ يكتب الـ Worker في هذا المستودع برمز GitHub محفوظ عنده كسر.
+
+1. أنشئ حسابًا مجانيًا على Cloudflare.
+2. من مجلد `dashboard`:
+
+   ```sh
+   npm install
+   npx wrangler login
+   npx wrangler deploy
+   ```
+
+   يطبع الأمر الأخير رابط اللوحة. اللوحة ترفض كل الطلبات إلى أن تكتمل الخطوات التالية.
+3. في لوحة Cloudflare: **Workers & Pages** ← `orbita-dashboard` ← **Settings** ← **Domains & Routes**، وبجوار `workers.dev` اختر **Enable Cloudflare Access**. انسخ قيمة **AUD** التي تظهر، وضعها في `POLICY_AUD` داخل `dashboard/wrangler.jsonc`.
+4. في **Zero Trust** ← **Integrations** ← **Identity providers** أضف **One-time PIN**. ثم من **Manage Cloudflare Access** اجعل الـ policy تسمح لبريد كل عضو في الفريق فقط.
+5. أنشئ رمز GitHub من نوع fine-grained لهذا المستودع فقط، بصلاحية **Contents: Read and write** وصلاحية **Actions: Read-only**. ثم من مجلد `dashboard`:
+
+   ```sh
+   npx wrangler secret put GITHUB_TOKEN
+   ```
+
+   والصق الرمز عندما يطلبه الأمر. لا تكتب الرمز في أي ملف.
+6. انشر مرة أخرى ليعمل `POLICY_AUD`:
+
+   ```sh
+   npx wrangler deploy
+   ```
+
+بعد ذلك:
+
+- **إضافة عضو أو حذفه:** عدّل البريد في policy التطبيق داخل Cloudflare Access.
+- **انتهاء صلاحية رمز GitHub:** أنشئ رمزًا جديدًا وكرر الخطوة 5.
+- **تعديل كود اللوحة:** عدّل الملفات في `dashboard/src/` ثم `npx wrangler deploy` من مجلد `dashboard`.
+
+## أماكن الملفات
+
+- `content/settings.json`: الإعدادات المشتركة بين اللغتين.
 - `content/page.json`: نصوص الصفحات تحت المفتاحين `ar` و`en`.
-- `content/services.json` و`content/projects.json`: مصفوفتان مرتبتان؛ كل عنصر يحتوي `ar` و`en`. الحقول المشتركة تُنسخ بين اللغتين تلقائيًا في اللوحة.
-- `assets/uploads/`: الملفات المرفوعة؛ تُخزّن مراجعها بصيغة `/assets/uploads/...`. تُحوّل الصور النقطية المدعومة إلى WebP وتُصغّر إلى حد أقصى 1600×1600 مع حفظ النسبة؛ الصور المتحركة مستثناة من التحويل.
-- `scripts/templates/`: قالب واحد مشترك للصفحتين وقوالب 404 وملفات محركات البحث.
-- `admin/config.yml`: تعريف لوحة التحكم والحقول.
-- `_site/`: ناتج مولّد، لا تعدّله ولا تضعه في Git. يتضمن `.nojekyll` ويُعاد إنشاؤه عند كل بناء.
+- `content/services.json` و`content/projects.json`: قائمتان مرتبتان؛ كل عنصر فيه `ar` و`en`.
+- `assets/uploads/`: الصور المرفوعة من اللوحة.
+- `scripts/`: بناء الموقع. `scripts/templates/` قالب واحد للصفحتين وقوالب 404 وملفات محركات البحث. `scripts/validate.mjs` قواعد صحة المحتوى، وتستخدمها اللوحة أيضًا قبل الحفظ.
+- `dashboard/src/schema.js`: أقسام اللوحة وحقولها. لإضافة حقل جديد أضفه هنا وفي القالب.
+- `dashboard/src/ui/`: واجهة اللوحة. `dashboard/src/api.js` و`store-github.js` و`worker.js`: الحفظ والتحقق والدخول.
+- `_site/`: ناتج البناء. لا تعدّله ولا تضعه في Git.
 
-عند الانتقال إلى نطاق خاص، غيّر **رابط الموقع الأساسي** في الإعدادات، مع الشرطة المائلة النهائية `/`. حدّث أيضًا `site_url` و`display_url` في `admin/config.yml`، وأكمل إعداد النطاق وDNS في GitHub Pages. تُشتق روابط المشاركة وJSON-LD و404 وخريطة الموقع وrobots من إعداد رابط الموقع. يعمل `robots.txt` لمحركات البحث عند جذر النطاق فقط.
+## الانتقال إلى دومين خاص
 
-للبناء والتحقق:
+غيّر **رابط الموقع** من قسم «البحث والمشاركة» في اللوحة، مع `/` في آخره، وأكمل إعداد الدومين في GitHub Pages. روابط المشاركة وبيانات جوجل وصفحة 404 وخريطة الموقع و`robots.txt` تأخذ الرابط من هذا الإعداد.
+
+## الفحص
 
 ```sh
 node scripts/build.mjs
 node scripts/check-variants.mjs
-node --check assets/js/main.js
-node --check assets/js/hero3d.js
-node --check scripts/build.mjs
-node --check scripts/dev.mjs
 ```
 
-فحص الحالات الإضافية (`check-variants`) يجرب صورة وشعارًا وخدمة جديدة وألوانًا مختلفة وحماية الروابط والنصوص على نسخة مؤقتة من المحتوى، ثم يعيد بناء المحتوى الأصلي. رسائل فشل البناء تحدد الملف أو الحقل الذي يحتاج تصحيحًا.
+الأول يبني الموقع ويرفض المحتوى غير الصالح مع ذكر الحقل. الثاني يجرب صورة وشعارًا وخدمة جديدة وألوانًا مختلفة وحماية الروابط والنصوص على نسخة مؤقتة من المحتوى.
 
 ## English
 
-Use the site's `/admin/` dashboard and **Sign In with Token**. Create a fine-grained GitHub token limited to `youssef-hamed04/kohly-landing`, with **Contents: Read and write**. Online saves publish in a couple of minutes through the GitHub Actions workflow in `.github/workflows/deploy.yml`.
+Bilingual static site. Content lives in `content/*.json`; `node scripts/build.mjs` renders `_site/` with Node built-ins only, and GitHub Actions deploys it to GitHub Pages on every push to `main`.
 
-Run `node scripts/dev.mjs` with Node.js ≥22. In Chrome or Edge, open `http://127.0.0.1:8000/admin/`, choose **Work with Local Repository**, and select this project folder. Local saves rebuild automatically; refresh the preview. Local edits must be reviewed and pushed to publish.
+The dashboard is a Cloudflare Worker in `dashboard/`, protected by Cloudflare Access (email one-time code). It reads and writes `content/` and `assets/uploads/` through the GitHub API, one commit per save, and refuses a save when the content changed since it was loaded. The Worker rejects every request until Access is enabled and `POLICY_AUD` is set in `dashboard/wrangler.jsonc`; the GitHub token is a Worker secret (`npx wrangler secret put GITHUB_TOKEN`, fine-grained, this repository only, Contents read/write and Actions read).
 
-Settings, bilingual page copy, services and projects live in `content/`; uploads live in `assets/uploads/`. `node scripts/build.mjs` generates `_site/` using only Node built-ins. Deploy `_site/`, not the repository root. For a custom domain, update the Site URL setting and `admin/config.yml`'s `site_url`/`display_url`, alongside GitHub Pages domain/DNS settings. `node scripts/check-variants.mjs` exercises uploads, a new service, colors and escaping on temporary content, then restores the seed output.
+Local editing needs neither Cloudflare nor GitHub: `node dashboard/dev.mjs` serves the dashboard at `http://127.0.0.1:8787/` and saves straight to the project files; `node scripts/dev.mjs` previews the site at `http://127.0.0.1:8000/`. Run `git pull` before local edits, since dashboard saves add commits on GitHub.

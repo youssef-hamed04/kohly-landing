@@ -34,8 +34,7 @@ export async function build({ contentDir = resolve(root, 'content'), outputDir =
   await mkdir(resolve(outputDir, 'en'), { recursive: true });
   for (const [name, value] of Object.entries(files)) await writeFile(resolve(outputDir, name), value);
   await cp(resolve(root, 'assets'), resolve(outputDir, 'assets'), { recursive: true });
-  await cp(resolve(root, 'admin'), resolve(outputDir, 'admin'), { recursive: true });
-  console.log(`Built _site/ (ar, en, 404, sitemap, robots, assets, admin; lastmod ${buildDate}).`);
+  console.log(`Built _site/ (ar, en, 404, sitemap, robots, assets; lastmod ${buildDate}).`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

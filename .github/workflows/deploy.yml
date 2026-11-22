@@ -1,5 +1,5 @@
 # Builds the site from content/ with scripts/build.mjs and publishes _site/ to GitHub Pages.
-# Runs on every push to main, including saves from the dashboard at /admin/.
+# Runs on every push to main, including saves from the Orbita dashboard.
 name: Deploy site
 
 on:
