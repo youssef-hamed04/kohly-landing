@@ -1,0 +1,230 @@
+{
+  "ar": {
+    "seo": {
+      "title": "أوربيتا | استوديو تصميم وتطوير مواقع وتطبيقات",
+      "description": "أوربيتا استوديو رقمي يجمع الهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع والتطبيقات في فريق واحد، من أول رسمة حتى الإطلاق.",
+      "share_alt": "شعار أوربيتا بجانب ثلاث طبقات للهوية والتجربة والكود، يدور حولها مدار عليه أيقونات الخدمات",
+      "share_image": "/assets/img/og-ar.png",
+      "organization_description": "أوربيتا استوديو رقمي للهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع وتطبيقات الموبايل."
+    },
+    "brand_name": "أوربيتا",
+    "navigation": {
+      "skip": "تخطَّ إلى المحتوى",
+      "label": "القائمة الرئيسية",
+      "menu": "القائمة",
+      "services": "الخدمات",
+      "process": "طريقة العمل",
+      "work": "أعمالنا",
+      "language": "English",
+      "cta": "ابدأ مشروعك"
+    },
+    "hero": {
+      "lines": [
+        "نرسم فكرتك،",
+        "نصمّمها،",
+        "ونبنيها."
+      ],
+      "lead": "أوربيتا استوديو رقمي يجمع الهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع والتطبيقات في فريق واحد، من أول رسمة حتى الإطلاق.",
+      "primary": "احجز مكالمة مجانية",
+      "secondary": "تعرّف على خدماتنا",
+      "visual_label": "ثلاث طبقات: الهوية والتجربة والكود",
+      "layer_0": "الكود",
+      "layer_1": "التجربة",
+      "layer_2": "الهوية",
+      "moons_label": "خدماتنا",
+      "pause": "إيقاف الحركة",
+      "play": "تشغيل الحركة"
+    },
+    "services": {
+      "title": "كل ما يحتاجه منتجك الرقمي",
+      "intro": "نعمل على مشروعك من الهوية إلى الكود، فلا تضطر للتنسيق بين أكثر من جهة."
+    },
+    "process": {
+      "title": "كيف نعمل",
+      "intro": "أربع خطوات واضحة، وترى التقدّم بنفسك كل أسبوع.",
+      "steps": [
+        {
+          "title": "نفهم مشروعك",
+          "text": "مكالمة نتعرّف فيها على فكرتك وجمهورك وأهدافك، ثم نرسل لك نطاق العمل والتكلفة والمدة."
+        },
+        {
+          "title": "نصمّم",
+          "text": "نبني الهوية ونرسم رحلة المستخدم والشاشات، ونعدّل معك حتى تعتمدها."
+        },
+        {
+          "title": "نبني ونختبر",
+          "text": "نحوّل التصميم إلى كود، ونعرض عليك نسخة تعمل كل أسبوع."
+        },
+        {
+          "title": "نطلق ونتابع",
+          "text": "ننشر المشروع، ونبقى معك بعد الإطلاق للدعم والتحسين."
+        }
+      ]
+    },
+    "work": {
+      "title": "أعمال مختارة",
+      "intro": "نماذج من مشاريعنا.",
+      "placeholder": "صورة المشروع"
+    },
+    "contact": {
+      "title": "لديك فكرة؟ لنرسمها معًا.",
+      "intro": "احكِ لنا عن مشروعك، ونرد عليك خلال يوم عمل واحد بخطوات واضحة.",
+      "email_label": "البريد الإلكتروني",
+      "whatsapp_label": "واتساب",
+      "location_label": "المكان",
+      "location": "القاهرة، مصر"
+    },
+    "form": {
+      "name_label": "الاسم ",
+      "email_label": "البريد الإلكتروني ",
+      "phone_label": "رقم الهاتف أو واتساب (اختياري)",
+      "message_label": "تفاصيل المشروع ",
+      "name_error": "خطأ: اكتب اسمك.",
+      "email_error": "خطأ: اكتب بريدًا إلكترونيًا بالشكل name@company.com.",
+      "message_error": "خطأ: اكتب نبذة عن مشروعك في ٢٠ حرفًا على الأقل.",
+      "email_hint": "مثال: name@company.com",
+      "message_hint": "اكتب نبذة عن فكرتك والموعد المتوقع.",
+      "legend": "ما الخدمة التي تحتاجها؟",
+      "not_sure": "لست متأكدًا بعد",
+      "honeypot": "Company website",
+      "submit": "أرسل الطلب"
+    },
+    "footer": {
+      "tagline": "استوديو رقمي للهوية البصرية وتجربة المستخدم وتطوير المواقع والتطبيقات.",
+      "copyright": "أوربيتا. جميع الحقوق محفوظة."
+    },
+    "messages": {
+      "success": "تم إرسال طلبك. سنرد عليك خلال يوم عمل.",
+      "failure": "تعذّر إرسال الطلب. راسلنا مباشرة على ",
+      "mail": "فتحنا تطبيق البريد ورسالتك جاهزة، اضغط إرسال من هناك.",
+      "subject": "طلب مشروع جديد من ",
+      "fields": [
+        "الاسم",
+        "البريد الإلكتروني",
+        "رقم الهاتف",
+        "الخدمات",
+        "تفاصيل المشروع"
+      ]
+    },
+    "not_found": {
+      "title": "الصفحة غير موجودة | أوربيتا",
+      "heading": "هذه الصفحة غير موجودة",
+      "text": "ربما تغيّر الرابط أو كُتب بشكل خاطئ. ابدأ من الصفحة الرئيسية لتتصفّح خدماتنا.",
+      "home": "الصفحة الرئيسية"
+    }
+  },
+  "en": {
+    "seo": {
+      "title": "Orbita | Design & development studio",
+      "description": "Orbita is a digital studio that brings brand identity, social media design, UX design, and web and mobile development into one team, from the first sketch to launch.",
+      "share_alt": "The Orbita logo beside three layers for brand, UX and code, circled by an orbit of service icons",
+      "share_image": "/assets/img/og-en.png",
+      "organization_description": "Orbita is a digital studio for brand identity, social media design, UX design, websites and mobile apps."
+    },
+    "brand_name": "Orbita",
+    "navigation": {
+      "skip": "Skip to content",
+      "label": "Primary",
+      "menu": "Menu",
+      "services": "Services",
+      "process": "How we work",
+      "work": "Work",
+      "language": "العربية",
+      "cta": "Start a project"
+    },
+    "hero": {
+      "lines": [
+        "We sketch it.",
+        "Design it.",
+        "Build it."
+      ],
+      "lead": "Orbita is a digital studio that brings brand identity, social media design, UX design, and web and mobile development into one team, from the first sketch to launch.",
+      "primary": "Book a free call",
+      "secondary": "See our services",
+      "visual_label": "Three layers: brand, UX and code",
+      "layer_0": "Code",
+      "layer_1": "UX",
+      "layer_2": "Brand",
+      "moons_label": "Our services",
+      "pause": "Pause motion",
+      "play": "Play motion"
+    },
+    "services": {
+      "title": "Everything your digital product needs",
+      "intro": "We take your project from brand to code, so you don't have to coordinate between several vendors."
+    },
+    "process": {
+      "title": "How we work",
+      "intro": "Four clear steps, and you see progress yourself every week.",
+      "steps": [
+        {
+          "title": "Understand",
+          "text": "A call to learn about your idea, audience and goals. Then we send you the scope, cost and timeline."
+        },
+        {
+          "title": "Design",
+          "text": "We build the brand, map the user journey and screens, and revise with you until you approve."
+        },
+        {
+          "title": "Build & test",
+          "text": "We turn the design into code and show you a working version every week."
+        },
+        {
+          "title": "Launch & support",
+          "text": "We ship the project and stay with you after launch for support and improvements."
+        }
+      ]
+    },
+    "work": {
+      "title": "Selected work",
+      "intro": "A sample of our projects.",
+      "placeholder": "Project image"
+    },
+    "contact": {
+      "title": "Got an idea? Let's sketch it together.",
+      "intro": "Tell us about your project and we'll reply within one business day with clear next steps.",
+      "email_label": "Email",
+      "whatsapp_label": "WhatsApp",
+      "location_label": "Location",
+      "location": "Cairo, Egypt"
+    },
+    "form": {
+      "name_label": "Name ",
+      "email_label": "Email ",
+      "phone_label": "Phone or WhatsApp (optional)",
+      "message_label": "Project details ",
+      "name_error": "Error: enter your name.",
+      "email_error": "Error: enter an email in the format name@company.com.",
+      "message_error": "Error: describe your project in at least 20 characters.",
+      "email_hint": "Format: name@company.com",
+      "message_hint": "A short note on your idea and expected timeline.",
+      "legend": "Which service do you need?",
+      "not_sure": "Not sure yet",
+      "honeypot": "Company website",
+      "submit": "Send request"
+    },
+    "footer": {
+      "tagline": "A digital studio for brand identity, UX design, and web and mobile development.",
+      "copyright": "Orbita. All rights reserved."
+    },
+    "messages": {
+      "success": "Request sent. We'll reply within one business day.",
+      "failure": "The request couldn't be sent. Email us directly at ",
+      "mail": "Your email app is open with the message ready. Press send there.",
+      "subject": "New project request from ",
+      "fields": [
+        "Name",
+        "Email",
+        "Phone",
+        "Services",
+        "Project details"
+      ]
+    },
+    "not_found": {
+      "title": "Page not found | Orbita",
+      "heading": "This page doesn’t exist",
+      "text": "The link may have changed or been mistyped. Start from the home page to see our services.",
+      "home": "English home page"
+    }
+  }
+}

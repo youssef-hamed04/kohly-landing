@@ -1,0 +1,164 @@
+[
+  {
+    "ar": {
+      "id": "brand-identity",
+      "icon": "brand-identity",
+      "title": "الهوية البصرية",
+      "description": "شعار وألوان وخطوط ودليل استخدام يجعل علامتك واضحة ومتّسقة في كل مكان.",
+      "tags": [
+        "تصميم الشعار",
+        "دليل الهوية",
+        "المطبوعات"
+      ],
+      "form_label": "هوية بصرية"
+    },
+    "en": {
+      "id": "brand-identity",
+      "icon": "brand-identity",
+      "title": "Brand identity",
+      "description": "A logo, colors, typography and a usage guide that keep your brand clear and consistent everywhere.",
+      "tags": [
+        "Logo design",
+        "Brand guidelines",
+        "Print"
+      ],
+      "form_label": "Brand identity"
+    }
+  },
+  {
+    "ar": {
+      "id": "social-media",
+      "icon": "social-media",
+      "title": "تصاميم السوشيال ميديا",
+      "description": "بوستات وستوريز وإعلانات بهوية علامتك، تُسلَّم جاهزة للنشر بالمقاس الصحيح لكل منصة.",
+      "tags": [
+        "البوستات والكاروسيل",
+        "الستوريز",
+        "تصاميم الإعلانات",
+        "قوالب قابلة للتعديل"
+      ],
+      "form_label": "تصاميم سوشيال ميديا"
+    },
+    "en": {
+      "id": "social-media",
+      "icon": "social-media",
+      "title": "Social media design",
+      "description": "Posts, stories and ads in your brand’s style, delivered ready to publish in the right size for each platform.",
+      "tags": [
+        "Posts & carousels",
+        "Stories",
+        "Ad creatives",
+        "Editable templates"
+      ],
+      "form_label": "Social media design"
+    }
+  },
+  {
+    "ar": {
+      "id": "ui-ux",
+      "icon": "ui-ux",
+      "title": "تصميم واجهات وتجربة المستخدم UI/UX",
+      "description": "نفهم مستخدميك أولًا، ثم نرسم رحلتهم وشاشاتهم في نماذج تفاعلية قبل كتابة أي سطر كود.",
+      "tags": [
+        "بحث المستخدم",
+        "الوايرفريم",
+        "النماذج التفاعلية",
+        "Design System"
+      ],
+      "form_label": "تصميم UI/UX"
+    },
+    "en": {
+      "id": "ui-ux",
+      "icon": "ui-ux",
+      "title": "UI/UX design",
+      "description": "We understand your users first, then map their journey and screens in interactive prototypes before writing any code.",
+      "tags": [
+        "User research",
+        "Wireframes",
+        "Interactive prototypes",
+        "Design systems"
+      ],
+      "form_label": "UI/UX design"
+    }
+  },
+  {
+    "ar": {
+      "id": "web-development",
+      "icon": "web-development",
+      "title": "تطوير المواقع وأنظمة الويب",
+      "description": "مواقع سريعة ولوحات تحكم وأنظمة ويب مبنية بتقنيات حديثة وقابلة للتوسّع.",
+      "tags": [
+        "صفحات الهبوط",
+        "المواقع التعريفية",
+        "المتاجر الإلكترونية",
+        "لوحات التحكم والـ API"
+      ],
+      "form_label": "موقع أو نظام ويب"
+    },
+    "en": {
+      "id": "web-development",
+      "icon": "web-development",
+      "title": "Websites & web systems",
+      "description": "Fast websites, dashboards and web systems built on modern, scalable technology.",
+      "tags": [
+        "Landing pages",
+        "Company websites",
+        "E-commerce",
+        "Dashboards & APIs"
+      ],
+      "form_label": "Website or web system"
+    }
+  },
+  {
+    "ar": {
+      "id": "mobile-apps",
+      "icon": "mobile-apps",
+      "title": "تطبيقات الموبايل",
+      "description": "تطبيقات iOS وAndroid من التصميم حتى النشر على المتاجر.",
+      "tags": [
+        "iOS وAndroid",
+        "تطبيقات متعددة المنصات",
+        "النشر على App Store وGoogle Play"
+      ],
+      "form_label": "تطبيق موبايل"
+    },
+    "en": {
+      "id": "mobile-apps",
+      "icon": "mobile-apps",
+      "title": "Mobile apps",
+      "description": "iOS and Android apps, from design to store release.",
+      "tags": [
+        "iOS & Android",
+        "Cross-platform apps",
+        "App Store & Google Play release"
+      ],
+      "form_label": "Mobile app"
+    }
+  },
+  {
+    "ar": {
+      "id": "ongoing-support",
+      "icon": "ongoing-support",
+      "title": "الدعم والتطوير المستمر",
+      "description": "نتابع موقعك أو تطبيقك بعد الإطلاق: تحديثات، وتحسين أداء، وإضافة مزايا جديدة.",
+      "tags": [
+        "الاستضافة",
+        "الصيانة",
+        "تحسين الأداء"
+      ],
+      "form_label": ""
+    },
+    "en": {
+      "id": "ongoing-support",
+      "icon": "ongoing-support",
+      "title": "Ongoing support",
+      "description": "We stay with your site or app after launch: updates, performance tuning and new features.",
+      "tags": [
+        "Hosting",
+        "Maintenance",
+        "Performance"
+      ],
+      "form_label": ""
+    }
+  }
+]

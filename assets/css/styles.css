@@ -4,7 +4,7 @@
   --line-strong: #6A8FD0; --cobalt: #2E6ECF; --sky: #9DBEF3; --paper: #F1F4FB;
   --rule-light: #D3DCEE; --text-dark: #0A1630; --muted-dark: #4A5878;
   --text-light: #EEF2FC; --muted-light: #A9B6D3; --error: #FF8A8A; --white: #fff;
-  --grid-minor: rgb(157 190 243 / 0.06); --grid-major: rgb(157 190 243 / 0.12);
+  --grid-minor: color-mix(in srgb, var(--sky) 6%, transparent); --grid-major: color-mix(in srgb, var(--sky) 12%, transparent);
   --display: Alexandria, "Segoe UI", Tahoma, system-ui, sans-serif;
   --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   color-scheme: dark;
@@ -35,6 +35,7 @@ svg { display: block; }
 .header-row > * { flex-shrink: 0; white-space: nowrap; }
 .logo { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--display); font-weight: 700; text-decoration: none; min-block-size: 48px; }
 .logo svg { inline-size: 28px; block-size: 28px; }
+.logo img { block-size: 32px; inline-size: auto; }
 .logo .orbit { color: var(--sky); }
 .button, .menu-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-block-size: 48px; padding-block: .65rem; padding-inline: 1.3rem; border: 1.5px solid var(--sky); border-radius: 999px; background: var(--sky); color: var(--ink); text-decoration: none; font-weight: 600; }
 .header-row .button { padding-inline: clamp(.65rem, 1.5vw, 1.3rem); }
@@ -146,3 +147,4 @@ button:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 24rem) { .menu-button { gap: .3rem; padding-inline: .5rem; } .header-row .button, .menu-button { font-size: .875rem; } .logo { gap: .25rem; } .header-row { gap: .35rem; } .service-row { grid-template-columns: 1fr; } .service-row > div { grid-column: auto; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .hero-fallback, .hero-visual canvas { transition: opacity .3s; } a, button { transition: color .15s, background-color .15s; } .moon { transition: background-color .15s, border-color .15s; } .moon-label { transition: opacity .15s; } }
 @media (forced-colors: active) { .button, .step-number, .service-options label { border: 1px solid ButtonText; } :focus-visible { outline-color: Highlight; } .line-icon, .logo svg, .logo .orbit, .moon { color: LinkText; } .motion-toggle { border-color: ButtonText; color: ButtonText; } }
+.project-media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }

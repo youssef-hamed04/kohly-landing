@@ -1,47 +1,71 @@
-# أوربيتا / Orbita
+﻿# أوربيتا — إدارة محتوى الموقع
 
-صفحة تسويقية ثابتة بالعربية والإنجليزية، دون بناء أو اعتماديات محلية. افتح المجلد بأي خادم ملفات ثابتة (مثل `npx serve .` إذا كان متاحًا)، ثم افتح `/` للعربية و`/en/` للإنجليزية. لا يلزم تشغيل npm أو تثبيت حزم للمشروع؛ يمكن أيضًا استخدام `python -m http.server 8000`.
+الموقع ثنائي اللغة (العربية والإنجليزية). تُدار النصوص والإعدادات من Sveltia CMS، ثم يبني Node.js الصفحات الثابتة في `_site/`. يلزم Node.js 22 أو أحدث، ولا توجد حزم npm لتثبيتها.
 
-Static Arabic and English landing pages, with no build step or local dependencies. Preview with any static server, for example `python -m http.server 8000` or `npx serve .` if available. Visit `/` for Arabic and `/en/` for English.
+## الدخول إلى لوحة التحكم
 
-## التعديل والنشر / Edit and publish
+افتح `/admin/` داخل الموقع: [لوحة أوربيتا](https://youssef-hamed04.github.io/kohly-landing/admin/).
 
-الموقع منشور على GitHub Pages مجانًا، ولا يعتمد على أي اشتراك آخر:
+1. يجب أن يكون لحسابك على GitHub حق الكتابة في مستودع `youssef-hamed04/kohly-landing`.
+2. أنشئ **Fine-grained personal access token** من إعدادات GitHub ← Developer settings ← Personal access tokens.
+3. في Repository access اختر **Only select repositories** وحدد هذا المستودع فقط. في Repository permissions امنح **Contents: Read and write**. تُضاف Metadata للقراءة تلقائيًا؛ لا تحتاج صلاحية Pull requests لهذا الإعداد.
+4. اضغط **Sign In with Token** في اللوحة وأدخل الرمز. لا تضع الرمز في ملفات المشروع ولا تشاركه مع الفريق؛ لكل شخص رمزه الخاص.
 
-- العربية: https://youssef-hamed04.github.io/kohly-landing/
-- English: https://youssef-hamed04.github.io/kohly-landing/en/
-- الكود / Code: https://github.com/youssef-hamed04/kohly-landing
+بعد الحفظ من لوحة الموقع، تُحفظ التغييرات في فرع `main` ويُنشر الموقع تلقائيًا خلال نحو دقيقتين عبر GitHub Actions (الملف `.github/workflows/deploy.yml`). إذا لم تظهر التغييرات، راجع نتيجة التشغيل في تبويب Actions في المستودع.
 
-1. عدّل الملفات بأي محرر (مثل VS Code).
-2. للمعاينة، شغّل `python -m http.server 8000` داخل المجلد وافتح `http://localhost:8000`. فتح `index.html` مباشرة بالنقر المزدوج لن يشغّل الجافاسكريبت، لأن المتصفح يمنع ملفات `type="module"` من `file://`.
-3. للنشر، نفّذ من داخل المجلد:
+## ما الذي تعدله الأقسام؟
 
-   ```sh
-   git add -A
-   git commit -m "وصف التعديل"
-   git push
-   ```
+- **إعدادات الموقع:** رابط الموقع الأساسي، اسم الشعار وصورته، أيقونات المتصفح والتطبيق والمؤسسة، الألوان، البريد وواتساب، روابط الشبكات الاجتماعية ورابط استقبال النموذج. هذه إعدادات مشتركة بين اللغتين. بدون صورة شعار يظهر الرمز الحالي واسم الشعار النصي. اترك رابط النموذج فارغًا لفتح تطبيق بريد الزائر؛ أو أدخل رابط خدمة مثل Formspree.
+- **نصوص الصفحات:** اختر العربية أو الإنجليزية وعدّل مجموعات القائمة، المقدمة، عناوين الأقسام، خطوات العمل، التواصل، حقول النموذج ورسائله، التذييل، بيانات البحث والمشاركة وصفحة 404. قوائم أسطر العنوان والخطوات قابلة للإضافة والترتيب.
+- **الخدمات:** أضف خدمة أو احذفها أو اسحبها لتغيير ترتيبها. لكل خدمة معرّف رابط فريد وأيقونة مشتركان بين اللغتين، وعنوان ووصف ووسوم واسم مختصر للنموذج مترجمة. تتبع الخدمات المدارية ترتيب صفوف الخدمات تلقائيًا.
+- **المشاريع:** أضف الصور والروابط الاختيارية والعنوان والتصنيف والوصف البديل باللغتين. بدون صورة يظهر النص المؤقت. حذف كل المشاريع يخفي قسم الأعمال وروابطه.
 
-   أي push إلى فرع `main` ينشر الموقع تلقائيًا خلال دقيقة أو اثنتين. أول مرة سيطلب Git تسجيل الدخول إلى GitHub.
+اكتب رقم واتساب الدولي بأرقام فقط، مثل `201000000000`، ثم اكتب صيغة العرض بشكل مستقل. معرّفات الخدمات تستخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطات، ويجب ألا تتكرر أو تطابق معرّفات أقسام الصفحة.
 
-إذا ضاع المجلد، يمكن تنزيل نسخة جديدة بالأمر `git clone https://github.com/youssef-hamed04/kohly-landing.git`.
+## التعديل محليًا
 
-The site is hosted on GitHub Pages and does not depend on any other subscription. Edit the files, preview with a local server (module scripts do not run from `file://`), then commit and `git push` to `main`. Pages redeploys within a minute or two. If this folder is lost, clone the repository again.
-
-- **الاسم والألوان / Brand:** الاسم `أوربيتا` في نصوص الصفحة العربية و`Orbita` في الشعار والصفحة الإنجليزية. ألوان الهوية `#9DBEF3` و`#1C3F79` و`#2E6ECF` موجودة في `:root` داخل `assets/css/styles.css` وفي `assets/js/hero3d.js`. الشعار الحالي رمز مؤقت داخل `<a class="logo">` في الصفحتين وفي `assets/img/favicon.svg`؛ استبدلوه بملف SVG الرسمي. The Arabic copy uses `أوربيتا`; the logo and English page use `Orbita`. Brand colors live in `:root` and in `hero3d.js`. The logo mark is a placeholder until the official SVG is available.
-- **التواصل / Contact:** غيّر `hello@example.com` ورقم الهاتف ورابط `wa.me` والمكان وروابط التواصل الاجتماعي في الصفحتين. Update the contact details, social URLs, and form `data-mailto` in both pages.
-- **الأعمال / Work:** عدّل البلاطات في `#work` في الصفحتين؛ أضف الصور الحقيقية وبيانات المشاريع مكان العناصر النائبة. Replace the project placeholders and categories in both pages; image comments include dimensions, alt text and lazy loading.
-- **النموذج / Form:** ضع رابط الخدمة في `data-endpoint` وفي `action` في الصفحتين لدعم الإرسال مع JavaScript وبدونه. يقبل المسار طلب POST من FormData ويعيد حالة HTTP ناجحة. عند ترك الرابط فارغًا، يفتح JavaScript تطبيق البريد برسالة جاهزة؛ دون JavaScript يرسل النموذج إلى الصفحة الحالية، لذا يلزم إعداد endpoint لاستقبال الطلبات فعليًا. Set both `data-endpoint` and `action` to a POST endpoint for enhanced and native submission. With an empty endpoint, JavaScript prepares a mailto draft. Without JavaScript, the default form posts to the current page; configure an endpoint to actually receive submissions. Localized status text lives in `assets/js/main.js`.
-- **Three.js:** الإصدار `0.187.0` مثبت في import map داخل رأس كل صفحة. غيّره في الصفحتين معًا. The pinned Three.js version is in each page's import map. Scene geometry and motion live in `assets/js/hero3d.js`; only core Three.js is used. An SVG remains available when loading or WebGL fails, or data saving is enabled.
-- **المدار والأقمار / Orbit:** كل قمر حول الطبقات رابط لخدمة من قسم `#services`، ويُبنى تلقائيًا من صفوف `.service-row` التي لها `id` (الأيقونة والعنوان). أضف صف خدمة بـ `id` جديد في الصفحتين يظهر له قمر تلقائيًا. زر إيقاف الحركة أسفل المشهد يوقف كل الحركة، ومع تفضيل تقليل الحركة يكون المشهد ثابتًا. Each moon links to a service row with an `id`; add a row with an `id` in both pages and a moon appears. The pause button stops all scene motion; reduced-motion users get a static scene.
-- **المشاركة والبحث / Sharing & SEO:** صورتا المشاركة `assets/img/og-ar.png` و`og-en.png` بمقاس 1200×630؛ استبدلوهما بنفس الاسم والمقاس عند تغيير التصميم. لإظهار الموقع في جوجل: أضيفوا الموقع في Google Search Console ثم أرسلوا `sitemap.xml`. عند الانتقال إلى دومين خاص، غيّروا الرابط `https://youssef-hamed04.github.io/kohly-landing/` في: رأس الصفحتين (canonical وhreflang وog وبيانات Organization)، و`404.html`، و`sitemap.xml`، و`robots.txt`. Share images are 1200×630; replace them in place. Submit `sitemap.xml` in Google Search Console. On a custom domain, update the absolute URL in both page heads, `404.html`, `sitemap.xml` and `robots.txt`.
-- **التصميم / Styling:** الألوان والخطوط في `:root` داخل `assets/css/styles.css`. Color and font tokens are shared by both directions. Reduced-motion preferences disable 3D motion. The only additional conditional third-party script is the requested Popover polyfill for browsers lacking native support; fonts come from Google Fonts.
-
-3D geometry note: the four brand swatches retain their specified size and spacing, but start at x = -0.18 instead of 0.05 so their final edge stays inside the required x = 1.8 content boundary.
-
-التحقق / Syntax checks:
+من مجلد المشروع شغّل:
 
 ```sh
+node scripts/dev.mjs
+```
+
+افتح `http://127.0.0.1:8000/admin/` في **Chrome أو Edge**، واختر **Work with Local Repository** ثم اختر مجلد المشروع نفسه. لا تحتاج رمز GitHub في الوضع المحلي. احفظ التغييرات؛ يعيد الخادم البناء تلقائيًا، ثم حدّث صفحة المعاينة:
+
+- العربية: `http://127.0.0.1:8000/`
+- الإنجليزية: `http://127.0.0.1:8000/en/`
+
+الحفظ المحلي يغيّر ملفات جهازك فقط؛ النشر يتطلب مراجعة هذه الملفات ودفعها إلى المستودع. أعد تشغيل الأمر إذا عدّلت `scripts/dev.mjs` نفسه. تحتاج لوحة التحكم اتصالًا بالإنترنت لتحميل Sveltia من CDN.
+
+## أماكن الملفات وتغيير النطاق
+
+- `content/settings.json`: الإعدادات المشتركة.
+- `content/page.json`: نصوص الصفحات تحت المفتاحين `ar` و`en`.
+- `content/services.json` و`content/projects.json`: مصفوفتان مرتبتان؛ كل عنصر يحتوي `ar` و`en`. الحقول المشتركة تُنسخ بين اللغتين تلقائيًا في اللوحة.
+- `assets/uploads/`: الملفات المرفوعة؛ تُخزّن مراجعها بصيغة `/assets/uploads/...`. تُحوّل الصور النقطية المدعومة إلى WebP وتُصغّر إلى حد أقصى 1600×1600 مع حفظ النسبة؛ الصور المتحركة مستثناة من التحويل.
+- `scripts/templates/`: قالب واحد مشترك للصفحتين وقوالب 404 وملفات محركات البحث.
+- `admin/config.yml`: تعريف لوحة التحكم والحقول.
+- `_site/`: ناتج مولّد، لا تعدّله ولا تضعه في Git. يتضمن `.nojekyll` ويُعاد إنشاؤه عند كل بناء.
+
+عند الانتقال إلى نطاق خاص، غيّر **رابط الموقع الأساسي** في الإعدادات، مع الشرطة المائلة النهائية `/`. حدّث أيضًا `site_url` و`display_url` في `admin/config.yml`، وأكمل إعداد النطاق وDNS في GitHub Pages. تُشتق روابط المشاركة وJSON-LD و404 وخريطة الموقع وrobots من إعداد رابط الموقع. يعمل `robots.txt` لمحركات البحث عند جذر النطاق فقط.
+
+للبناء والتحقق:
+
+```sh
+node scripts/build.mjs
+node scripts/check-variants.mjs
 node --check assets/js/main.js
 node --check assets/js/hero3d.js
+node --check scripts/build.mjs
+node --check scripts/dev.mjs
 ```
+
+فحص الحالات الإضافية (`check-variants`) يجرب صورة وشعارًا وخدمة جديدة وألوانًا مختلفة وحماية الروابط والنصوص على نسخة مؤقتة من المحتوى، ثم يعيد بناء المحتوى الأصلي. رسائل فشل البناء تحدد الملف أو الحقل الذي يحتاج تصحيحًا.
+
+## English
+
+Use the site's `/admin/` dashboard and **Sign In with Token**. Create a fine-grained GitHub token limited to `youssef-hamed04/kohly-landing`, with **Contents: Read and write**. Online saves publish in a couple of minutes through the GitHub Actions workflow in `.github/workflows/deploy.yml`.
+
+Run `node scripts/dev.mjs` with Node.js ≥22. In Chrome or Edge, open `http://127.0.0.1:8000/admin/`, choose **Work with Local Repository**, and select this project folder. Local saves rebuild automatically; refresh the preview. Local edits must be reviewed and pushed to publish.
+
+Settings, bilingual page copy, services and projects live in `content/`; uploads live in `assets/uploads/`. `node scripts/build.mjs` generates `_site/` using only Node built-ins. Deploy `_site/`, not the repository root. For a custom domain, update the Site URL setting and `admin/config.yml`'s `site_url`/`display_url`, alongside GitHub Pages domain/DNS settings. `node scripts/check-variants.mjs` exercises uploads, a new service, colors and escaping on temporary content, then restores the seed output.

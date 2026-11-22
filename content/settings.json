@@ -1,0 +1,42 @@
+{
+  "site_url": "https://youssef-hamed04.github.io/kohly-landing/",
+  "wordmark": "Orbita",
+  "logo_image": "",
+  "favicon": "/assets/img/favicon.svg",
+  "app_icon": "/assets/img/apple-touch-icon.png",
+  "organization_icon": "/assets/img/icon-512.png",
+  "colors": {
+    "ink": "#060D20",
+    "navy_900": "#0A1630",
+    "navy_800": "#10224A",
+    "navy_600": "#1C3F79",
+    "line_strong": "#6A8FD0",
+    "cobalt": "#2E6ECF",
+    "sky": "#9DBEF3",
+    "paper": "#F1F4FB"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "whatsapp_number": "201000000000",
+    "whatsapp_display": "+20 100 000 0000"
+  },
+  "social": [
+    {
+      "label": "Behance",
+      "url": "https://www.behance.net/your-handle"
+    },
+    {
+      "label": "Dribbble",
+      "url": "https://dribbble.com/your-handle"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/your-handle"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/your-handle"
+    }
+  ],
+  "form_endpoint": ""
+}

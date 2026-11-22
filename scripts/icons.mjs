@@ -1,0 +1,15 @@
+// Trusted, built-in SVGs; content selects a key, never SVG markup.
+export const icons = {
+  "brand-identity": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"m12 2 8 8-5 10-6-6-5-5Z M12 2v8 M4 9l6 1\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg>",
+  "social-media": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1\"/><rect x=\"13.5\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1\"/><rect x=\"3\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1\"/><path d=\"M17.25 20.25c-1.9-1.15-3.25-2.5-3.25-3.9a1.65 1.65 0 0 1 3.25-.45 1.65 1.65 0 0 1 3.25.45c0 1.4-1.35 2.75-3.25 3.9Z\"/></svg>",
+  "ui-ux": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"1\"/><path d=\"M3 9h18M9 9v11\"/></svg>",
+  "web-development": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"1\"/><path d=\"M2 8h20m-13 4-3 2 3 2m6-4 3 2-3 2m-2-5-2 6\"/></svg>",
+  "mobile-apps": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M10 5h4m-3 14h2\"/></svg>",
+  "ongoing-support": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5\"/></svg>",
+  "video": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"m16 10 6-4v12l-6-4Z\"/></svg>",
+  "marketing": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 9h5l12-5v16L8 15H3Zm5 6 2 6H6l-2-6M8 9v6\"/></svg>",
+  "search": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"m15 15 6 6\"/></svg>",
+  "cart": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M2 3h3l3 13h11l3-10H6\"/><circle cx=\"9\" cy=\"20\" r=\"1\"/><circle cx=\"18\" cy=\"20\" r=\"1\"/></svg>",
+  "camera": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 6h4l2-3h6l2 3h4v15H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>",
+  "pen": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"m4 16 12-12 4 4L8 20l-5 1Zm9-9 4 4M4 16l4 4\"/></svg>"
+};

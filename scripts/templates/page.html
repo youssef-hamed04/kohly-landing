@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seo.title}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="theme-color" content="{{ink}}">
+<meta property="og:title" content="{{seo.title}}">
+<meta property="og:description" content="{{seo.description}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:locale:alternate" content="{{alternate_locale}}">
+<meta property="og:site_name" content="{{wordmark}}">
+<!-- Absolute URLs come from the Site URL setting. -->
+<meta property="og:url" content="{{page_url}}">
+<meta property="og:image" content="{{share_url}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{seo.share_alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{page_url}}">
+<link rel="alternate" hreflang="ar" href="{{site_url}}">
+<link rel="alternate" hreflang="en" href="{{site_url}}en/">
+<link rel="alternate" hreflang="x-default" href="{{site_url}}">
+<link rel="icon"{{favicon_type}} href="{{favicon}}">
+<link rel="apple-touch-icon" href="{{app_icon}}">
+<script type="application/ld+json">{{json_ld}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{asset_prefix}}assets/css/styles.css">
+{{color_style}}
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js" } }</script>
+<script type="module" src="{{asset_prefix}}assets/js/main.js"></script>
+<script type="module" src="{{asset_prefix}}assets/js/hero3d.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{navigation.skip}}</a>
+<header class="site-header"><div class="container header-row">
+<a class="logo" href="./">{{logo}}</a>
+<nav aria-label="{{navigation.label}}">
+<button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">{{navigation.menu}}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<ul id="site-menu" class="site-menu" popover="auto"><li><a href="#services">{{navigation.services}}</a></li><li><a href="#process">{{navigation.process}}</a></li>{{work_link}}<li><a href="{{language_path}}" lang="{{other_lang}}" hreflang="{{other_lang}}"{{language_dir}}>{{navigation.language}}</a></li></ul>
+</nav>
+<a class="button" href="#contact">{{navigation.cta}}</a>
+</div></header>
+<main id="main">
+<section class="hero section" aria-labelledby="hero-title"><div class="container hero-grid">
+<div><h1 id="hero-title">{{hero_lines}}</h1><p class="lead">{{hero.lead}}</p><div class="actions"><a class="button" href="#contact">{{hero.primary}}</a><a class="button secondary" href="#services">{{hero.secondary}}</a></div></div>
+<div class="hero-visual" data-hero3d>
+<div class="hero-art" role="img" aria-label="{{hero.visual_label}}">
+<svg class="hero-fallback" viewBox="0 0 500 440" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<path stroke-dasharray="5 5" opacity=".4" d="M65 270V110M260 365V205M440 270V110M245 175V15"/>
+<g transform="translate(0 160)"><path class="fallback-slab" d="m65 110 180-95 195 95-180 95Z"/><path opacity=".6" d="m110 112 95 46m-75-60 145 70m-125-85 85 41m-55-58 123 59m-102-74 86 42m-66-58 100 49m-77-64 102 50"/></g>
+<g transform="translate(0 80)"><path class="fallback-slab" d="m65 110 180-95 195 95-180 95Z"/><path d="m102 105 145-75 150 75-145 75Zm16 8 145-75m-98 99 145-75m-100 97 145-75m-190 19 150 75"/></g>
+<path class="fallback-slab" d="m65 110 180-95 195 95-180 95Z"/><ellipse cx="180" cy="110" rx="30" ry="15"/><path d="m248 75 24-12 23 12-24 12Zm32 16 24-12 23 12-24 12Zm32 16 24-12 23 12-24 12Zm32 16 24-12 23 12-24 12Zm-97-16 72 35m-86-22 48 24"/>
+</g></svg>
+<span class="layer-label" data-layer="0" aria-hidden="true">{{hero.layer_0}}</span><span class="layer-label" data-layer="1" aria-hidden="true">{{hero.layer_1}}</span><span class="layer-label" data-layer="2" aria-hidden="true">{{hero.layer_2}}</span>
+</div>
+<ul class="orbit-moons" data-orbit-moons aria-label="{{hero.moons_label}}" hidden></ul>
+<button type="button" class="motion-toggle" data-motion-toggle data-label-pause="{{hero.pause}}" data-label-play="{{hero.play}}" aria-label="{{hero.pause}}" title="{{hero.pause}}" hidden><svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4l10-6.2Z" fill="currentColor"/></svg></button>
+</div></div></section>
+<section id="services" class="section services" aria-labelledby="services-title"><div class="container"><h2 id="services-title">{{services.title}}</h2><p class="section-intro">{{services.intro}}</p>
+<ul class="service-list">
+{{service_rows}}
+</ul></div></section>
+<section id="process" class="section process" aria-labelledby="process-title"><div class="container"><h2 id="process-title">{{process.title}}</h2><p class="section-intro">{{process.intro}}</p>
+<ol class="steps" role="list">
+{{steps}}
+</ol></div></section>
+<section id="work" class="section work" aria-labelledby="work-title"><div class="container"><h2 id="work-title">{{work.title}}</h2><p class="section-intro">{{work.intro}}</p>
+<ul class="projects">
+{{projects}}
+</ul></div></section>
+<section id="contact" class="section contact" aria-labelledby="contact-title"><div class="container contact-grid">
+<div><h2 id="contact-title">{{contact.title}}</h2><p class="section-intro">{{contact.intro}}</p>
+<!-- Contact details are placeholders; replace before publishing. -->
+<dl><dt>{{contact.email_label}}</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd><dt>{{contact.whatsapp_label}}</dt><dd><a href="https://wa.me/{{whatsapp_number}}"><span dir="ltr">{{whatsapp_display}}</span></a></dd><dt>{{contact.location_label}}</dt><dd>{{contact.location}}</dd></dl></div>
+<form class="contact-form" action="" method="post" data-endpoint="{{endpoint}}" {{form_messages}} data-mailto="{{email}}" aria-labelledby="contact-title">
+<div class="field"><label for="name">{{form.name_label}}<span aria-hidden="true">*</span></label><input id="name" type="text" name="name" autocomplete="name" required maxlength="100" data-error="name-error" aria-invalid="false"><p class="error-msg" id="name-error">{{form.name_error}}</p></div>
+<div class="field"><label for="email">{{form.email_label}}<span aria-hidden="true">*</span></label><p class="hint" id="email-hint">{{form.email_hint}}</p><input id="email"{{input_dir}} type="email" name="email" autocomplete="email" required autocorrect="off" autocapitalize="none" spellcheck="false"  aria-describedby="email-hint" data-error="email-error" aria-invalid="false"><p class="error-msg" id="email-error">{{form.email_error}}</p></div>
+<div class="field"><label for="phone">{{form.phone_label}}</label><input id="phone"{{input_dir}} type="tel" name="phone" autocomplete="tel" inputmode="tel" ></div>
+<fieldset><legend>{{form.legend}}</legend><div class="service-options">
+{{service_options}}
+</div></fieldset>
+<div class="field"><label for="message">{{form.message_label}}<span aria-hidden="true">*</span></label><p class="hint" id="message-hint">{{form.message_hint}}</p><textarea id="message" name="message" required minlength="20" maxlength="2000" rows="5" aria-describedby="message-hint" data-error="message-error" aria-invalid="false"></textarea><p class="error-msg" id="message-error">{{form.message_error}}</p></div>
+<div class="visually-hidden" aria-hidden="true"><label for="company-website">{{form.honeypot}}</label><input id="company-website" type="text" name="company_website" tabindex="-1" aria-hidden="true" autocomplete="off"></div>
+<button class="button" type="submit">{{form.submit}}</button><p class="form-status" role="status"></p>
+<div class="visually-hidden" data-field-announcer aria-live="polite" aria-atomic="true"></div>
+</form></div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="logo" href="./">{{logo}}</a><p>{{footer.tagline}}</p></div><ul class="footer-links"><li><a href="#services">{{navigation.services}}</a></li><li><a href="#process">{{navigation.process}}</a></li>{{work_link}}</ul>
+<!-- Replace these social profile placeholders. -->
+<ul class="footer-links">{{social_links}}</ul></div>
+<p class="copyright">© <span data-year>2026</span> {{footer.copyright}}</p></div></footer>
+</body></html>

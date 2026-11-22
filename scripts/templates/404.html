@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الصفحة غير موجودة | أوربيتا</title>
+<title>{{ar.not_found.title}}</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#060D20">
-<!-- GitHub Pages serves this file at any missing address, so every link here is absolute.
-     Update them if the site moves to its own domain. -->
-<link rel="icon" type="image/svg+xml" href="https://youssef-hamed04.github.io/kohly-landing/assets/img/favicon.svg">
-<link rel="apple-touch-icon" href="https://youssef-hamed04.github.io/kohly-landing/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="{{ink}}">
+<!-- GitHub Pages serves this file at missing addresses; absolute URLs come from the Site URL setting. -->
+<link rel="icon"{{favicon_type}} href="{{favicon}}">
+<link rel="apple-touch-icon" href="{{app_icon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -28,6 +27,7 @@
   .bar { border-block-end: 1px solid var(--navy-600); padding-block: 1rem; padding-inline: clamp(1rem, 4vw, 2.5rem); }
   .logo { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 48px; font: 700 1rem var(--display); text-decoration: none; }
   .logo svg { inline-size: 28px; block-size: 28px; }
+  .logo img { block-size: 32px; inline-size: auto; }
   main { position: relative; isolation: isolate; display: grid; align-content: center; justify-items: center; gap: 2.5rem; padding-block: 3rem; padding-inline: clamp(1rem, 4vw, 2.5rem); text-align: center; }
   main::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgb(157 190 243 / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(157 190 243 / .06) 1px, transparent 1px); background-size: 24px 24px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%); }
   .lost { inline-size: min(16rem, 70vw); block-size: auto; color: var(--sky); }
@@ -43,10 +43,11 @@
   @media (prefers-reduced-motion: no-preference) { .button { transition: color .15s, background-color .15s; } }
   @media (forced-colors: active) { .button { border: 1px solid ButtonText; } :focus-visible { outline-color: Highlight; } }
 </style>
+{{color_style}}
 </head>
 <body>
 <header class="bar">
-  <a class="logo" href="https://youssef-hamed04.github.io/kohly-landing/"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="5.75" stroke="currentColor" stroke-width="2.5"/><path d="M2.48 18.75A12.5 6.5 -25 1 0 20.07 6.1" stroke="#9DBEF3" stroke-width="2" stroke-linecap="round"/></svg><span lang="en">Orbita</span></a>
+  <a class="logo" href="{{site_url}}">{{logo}}</a>
 </header>
 <main>
   <!-- A planet with its orbit, and one moon that has drifted off it. -->
@@ -57,14 +58,14 @@
     <path d="M196 32 186 37" stroke="currentColor" stroke-opacity=".5" stroke-linecap="round"/>
   </svg>
   <div class="copy">
-    <h1>هذه الصفحة غير موجودة</h1>
-    <p>ربما تغيّر الرابط أو كُتب بشكل خاطئ. ابدأ من الصفحة الرئيسية لتتصفّح خدماتنا.</p>
-    <a class="button" href="https://youssef-hamed04.github.io/kohly-landing/">الصفحة الرئيسية</a>
+    <h1>{{ar.not_found.heading}}</h1>
+    <p>{{ar.not_found.text}}</p>
+    <a class="button" href="{{site_url}}">{{ar.not_found.home}}</a>
   </div>
   <div class="copy" lang="en" dir="ltr">
-    <h2>This page doesn&#8217;t exist</h2>
-    <p>The link may have changed or been mistyped. Start from the home page to see our services.</p>
-    <a class="button secondary" href="https://youssef-hamed04.github.io/kohly-landing/en/">English home page</a>
+    <h2>{{en.not_found.heading}}</h2>
+    <p>{{en.not_found.text}}</p>
+    <a class="button secondary" href="{{site_url}}en/">{{en.not_found.home}}</a>
   </div>
 </main>
 </body>

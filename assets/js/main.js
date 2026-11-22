@@ -66,6 +66,10 @@ setupNavigation().catch((error) => console.warn('Navigation enhancement unavaila
 
 const form = document.querySelector('.contact-form');
 if (form) {
+  for (const key of ['success', 'failure', 'mail', 'subject']) {
+    messages[key] = form.getAttribute(`data-message-${key}`) ?? messages[key];
+  }
+  messages.fields = messages.fields.map((label, i) => form.getAttribute(`data-message-field-${i}`) ?? label);
   const fields = [...form.querySelectorAll('[data-error]')];
   const announcer = form.querySelector('[data-field-announcer]');
   const status = form.querySelector('.form-status');
