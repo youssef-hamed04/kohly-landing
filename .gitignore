@@ -4,4 +4,5 @@ _site/
 dashboard/node_modules/
 dashboard/.wrangler/
 dashboard/.dev.vars
+dashboard/.users.json
 dashboard/src/ui-bundle.js

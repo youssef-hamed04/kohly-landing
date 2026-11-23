@@ -339,6 +339,7 @@ async function load() {
   $('loading').hidden = false; $('loading').textContent = 'جارٍ تحميل المحتوى…'; $('form').hidden = true;
   try {
     const response = await fetch('/api/content', { cache: 'no-store' });
+    if (response.status === 401) { location.assign('/login'); return; }
     if (!response.ok) throw new Error('تعذّر تحميل المحتوى. تحقق من الاتصال وحاول مرة أخرى.');
     const result = await response.json();
     pollToken++; previews.forEach(url => URL.revokeObjectURL(url)); previews.clear(); pending.clear();
@@ -384,6 +385,11 @@ async function save(event) {
   try {
     const response = await fetch('/api/content', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-orbita-dashboard': '1' }, body: JSON.stringify({ files, uploads }) });
     let result; try { result = await response.json(); } catch { throw new Error('تعذّر الحفظ. تحقق من الاتصال واضغط حفظ ونشر للمحاولة مرة أخرى.'); }
+    if (response.status === 401) {
+      // Keep the edits on screen: sign in from a new tab, then save again here.
+      status('انتهت الجلسة، ولم يتم الحفظ. سجّل الدخول في تبويب جديد ثم اضغط حفظ ونشر هنا مرة أخرى.', `${location.origin}/login`, 'فتح صفحة الدخول');
+      return;
+    }
     if (response.status === 409) {
       status(result.message || 'حفظ شخص آخر تعديلات جديدة. أعد التحميل قبل المتابعة.');
       $('status').append(button('إعادة تحميل', async () => { if (await ask('إعادة تحميل المحتوى؟', 'ستفقد كل التعديلات التي لم تُحفظ.', 'إعادة تحميل')) await load(); })); return;

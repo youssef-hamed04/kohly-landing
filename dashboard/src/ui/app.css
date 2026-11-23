@@ -119,3 +119,5 @@ progress{display:block;inline-size:100%;margin-block:.6rem}
 .string-entry .field{margin:0}
 .string-entry .entry-actions{flex-wrap:nowrap;margin:0;gap:.35rem}
 .string-entry .entry-actions button{min-inline-size:44px;padding-inline:.5rem;font-size:1rem;line-height:1}
+.link-button{min-block-size:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:.9rem;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.link-button:hover{background:none;color:var(--sky)}

@@ -3,11 +3,11 @@
 الموقع ثنائي اللغة (العربية والإنجليزية). المحتوى كله في ملفات `content/`، ويبني Node.js الصفحات الثابتة في `_site/`، ثم ينشرها GitHub Actions على GitHub Pages عند كل تغيير في فرع `main`. يلزم Node.js 22 أو أحدث. الموقع نفسه لا يحتاج أي حزم npm.
 
 - الموقع: https://youssef-hamed04.github.io/kohly-landing/
-- لوحة التحكم: `https://orbita-dashboard.<اسم-حسابكم>.workers.dev` (يظهر الرابط بعد أول نشر للوحة؛ اكتبوه هنا)
+- لوحة التحكم: https://orbita-dashboard.orbita-dashboard.workers.dev
 
 ## لوحة التحكم
 
-لوحة عربية لتعديل كل محتوى الموقع. الدخول بالبريد الإلكتروني: تكتب بريدك فيصلك كود من Cloudflare. لا يدخل إلا من أُضيف بريده في إعدادات Cloudflare Access.
+لوحة عربية لتعديل كل محتوى الموقع. الدخول بالبريد الإلكتروني وكلمة المرور، ويبقى الدخول محفوظًا في المتصفح 7 أيام. لا يدخل إلا من أُضيف بالأمر `node users.mjs add` (انظر أسفل). بعد 5 محاولات خاطئة في الدقيقة يتوقف الدخول دقيقة.
 
 الأقسام:
 
@@ -57,38 +57,35 @@ git push
 
 ## إعداد لوحة التحكم على Cloudflare (مرة واحدة)
 
-اللوحة Worker على Cloudflare (الخطة المجانية)، وأمامها Cloudflare Access للدخول بالبريد. عند الحفظ يكتب الـ Worker في هذا المستودع برمز GitHub محفوظ عنده كسر.
+اللوحة Worker على Cloudflare (الخطة المجانية). عند الحفظ يكتب في هذا المستودع برمز GitHub محفوظ على Cloudflare كسر. كلمات المرور لا تُحفظ في أي مكان؛ يُحفظ منها بصمة (PBKDF2) فقط.
 
-1. أنشئ حسابًا مجانيًا على Cloudflare.
-2. من مجلد `dashboard`:
+كل الأوامر التالية من مجلد `dashboard`:
 
-   ```sh
-   npm install
-   npx wrangler login
-   npx wrangler deploy
-   ```
+```sh
+cd dashboard
+npm install
+npx wrangler login
+```
 
-   يطبع الأمر الأخير رابط اللوحة. اللوحة ترفض كل الطلبات إلى أن تكتمل الخطوات التالية.
-3. في لوحة Cloudflare: **Workers & Pages** ← `orbita-dashboard` ← **Settings** ← **Domains & Routes**، وبجوار `workers.dev` اختر **Enable Cloudflare Access**. انسخ قيمة **AUD** التي تظهر، وضعها في `POLICY_AUD` داخل `dashboard/wrangler.jsonc`.
-4. في **Zero Trust** ← **Integrations** ← **Identity providers** أضف **One-time PIN**. ثم من **Manage Cloudflare Access** اجعل الـ policy تسمح لبريد كل عضو في الفريق فقط.
-5. أنشئ رمز GitHub من نوع fine-grained لهذا المستودع فقط، بصلاحية **Contents: Read and write** وصلاحية **Actions: Read-only**. ثم من مجلد `dashboard`:
+1. **نشر اللوحة:** `npx wrangler deploy`. يطبع الأمر رابط اللوحة. حتى تضيف أول مستخدم تعرض اللوحة رسالة «not set up yet» فقط.
+2. **إضافة مستخدم:** `node users.mjs add الإيميل` ثم اكتب كلمة المرور مرتين (12 حرفًا على الأقل؛ لا تظهر وأنت تكتبها). أول مرة ينشئ الأمر أيضًا مفتاح الجلسات.
+3. **رمز GitHub:** أنشئ رمز fine-grained لهذا المستودع فقط، بصلاحية **Contents: Read and write** وصلاحية **Actions: Read-only**، ثم:
 
    ```sh
    npx wrangler secret put GITHUB_TOKEN
    ```
 
    والصق الرمز عندما يطلبه الأمر. لا تكتب الرمز في أي ملف.
-6. انشر مرة أخرى ليعمل `POLICY_AUD`:
-
-   ```sh
-   npx wrangler deploy
-   ```
 
 بعد ذلك:
 
-- **إضافة عضو أو حذفه:** عدّل البريد في policy التطبيق داخل Cloudflare Access.
-- **انتهاء صلاحية رمز GitHub:** أنشئ رمزًا جديدًا وكرر الخطوة 5.
-- **تعديل كود اللوحة:** عدّل الملفات في `dashboard/src/` ثم `npx wrangler deploy` من مجلد `dashboard`.
+- **إضافة عضو أو تغيير كلمة مروره:** `node users.mjs add الإيميل`.
+- **حذف عضو:** `node users.mjs remove الإيميل`. يخرج من اللوحة فورًا.
+- **قائمة الأعضاء:** `node users.mjs list`.
+- **انتهاء صلاحية رمز GitHub:** أنشئ رمزًا جديدًا وكرر الخطوة 3.
+- **تعديل كود اللوحة:** عدّل الملفات في `dashboard/src/` ثم `npx wrangler deploy`.
+
+الأمر `users.mjs` يحفظ قائمة الأعضاء (البصمات فقط) في `dashboard/.users.json` على جهازك، ولا يُرفع على Git. لو ضاع الملف، أضف كل الأعضاء من جديد.
 
 ## أماكن الملفات
 
@@ -118,6 +115,6 @@ node scripts/check-variants.mjs
 
 Bilingual static site. Content lives in `content/*.json`; `node scripts/build.mjs` renders `_site/` with Node built-ins only, and GitHub Actions deploys it to GitHub Pages on every push to `main`.
 
-The dashboard is a Cloudflare Worker in `dashboard/`, protected by Cloudflare Access (email one-time code). It reads and writes `content/` and `assets/uploads/` through the GitHub API, one commit per save, and refuses a save when the content changed since it was loaded. The Worker rejects every request until Access is enabled and `POLICY_AUD` is set in `dashboard/wrangler.jsonc`; the GitHub token is a Worker secret (`npx wrangler secret put GITHUB_TOKEN`, fine-grained, this repository only, Contents read/write and Actions read).
+The dashboard is a Cloudflare Worker in `dashboard/` with its own email and password sign-in (PBKDF2-SHA256 hashes in the `USERS` secret, HMAC-signed `__Host-` session cookies, 5 attempts a minute per IP and per email). Manage users with `node users.mjs add|remove|list <email>`. It reads and writes `content/` and `assets/uploads/` through the GitHub API, one commit per save, and refuses a save when the content changed since it was loaded. It shows only a setup notice until the first user is added; the GitHub token is a Worker secret (`npx wrangler secret put GITHUB_TOKEN`, fine-grained, this repository only, Contents read/write and Actions read).
 
 Local editing needs neither Cloudflare nor GitHub: `node dashboard/dev.mjs` serves the dashboard at `http://127.0.0.1:8787/` and saves straight to the project files; `node scripts/dev.mjs` previews the site at `http://127.0.0.1:8000/`. Run `git pull` before local edits, since dashboard saves add commits on GitHub.

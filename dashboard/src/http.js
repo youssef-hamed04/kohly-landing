@@ -2,11 +2,19 @@
 // dashboard with the same files, headers and write protection.
 
 // Dashboard page files, by URL path → [file relative to dashboard/src, content type].
+// The online worker serves these only to signed-in users.
 export const UI_FILES = {
   '/': ['ui/index.html', 'text/html; charset=utf-8'],
   '/app.js': ['ui/app.js', 'text/javascript; charset=utf-8'],
   '/app.css': ['ui/app.css', 'text/css; charset=utf-8'],
   '/schema.js': ['schema.js', 'text/javascript; charset=utf-8'],
+};
+
+// The sign-in page and its assets, served to everyone.
+export const PUBLIC_FILES = {
+  '/login': ['ui/login.html', 'text/html; charset=utf-8'],
+  '/login.css': ['ui/login.css', 'text/css; charset=utf-8'],
+  '/login.js': ['ui/login.js', 'text/javascript; charset=utf-8'],
 };
 
 const CSP = [
@@ -33,9 +41,16 @@ export function withSecurityHeaders(response) {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-export function uiResponse(body, type) {
-  return withSecurityHeaders(new Response(body, { headers: { 'content-type': type, 'cache-control': 'no-cache' } }));
+export function uiResponse(body, type, init = {}) {
+  return withSecurityHeaders(new Response(body, { status: init.status ?? 200, headers: { 'content-type': type, 'cache-control': 'no-store', ...init.headers } }));
 }
+
+export function redirect(location, headers = {}) {
+  return withSecurityHeaders(new Response(null, { status: 303, headers: { location, 'cache-control': 'no-store', ...headers } }));
+}
+
+// Sign-in and sign-out forms post from the dashboard's own pages only.
+export const isSameOrigin = (request) => request.headers.get('origin') === new URL(request.url).origin;
 
 // Writes must come from the dashboard page itself: same origin, plus a custom
 // header that a cross-site form or image request cannot send.

@@ -1,0 +1,22 @@
+:root { color-scheme: dark; --ink: #060D20; --navy: #10224A; --line: #6A8FD0; --sky: #9DBEF3; --text: #EEF2FC; --muted: #A9B6D3; --error: #FF8A8A; }
+* { box-sizing: border-box; }
+body { margin: 0; min-block-size: 100dvh; display: grid; place-items: center; padding: 1.5rem 1rem; background: var(--ink); color: var(--text); font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; line-height: 1.6; }
+main { inline-size: min(100%, 24rem); }
+.brand { display: flex; align-items: center; justify-content: center; gap: .6rem; margin-block-end: 2rem; font: 600 1.6rem Alexandria, sans-serif; color: var(--text); }
+form { padding: 2rem 1.5rem; background: var(--navy); border: 1px solid #1C3F79; border-radius: 8px; }
+h1 { margin: 0 0 1.5rem; font: 500 1.25rem/1.4 Alexandria, sans-serif; }
+.field { margin-block-end: 1.25rem; }
+label { display: block; margin-block-end: .4rem; font-weight: 600; }
+input, button { font: inherit; font-size: max(1rem, 1em); }
+input { inline-size: 100%; min-block-size: 48px; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 4px; background: var(--ink); color: var(--text); }
+input:user-invalid { border-color: var(--error); }
+.password { display: flex; gap: .5rem; }
+.password input { flex: 1; min-inline-size: 0; }
+button { min-block-size: 48px; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--text); cursor: pointer; font-family: Alexandria, sans-serif; }
+button:hover { border-color: var(--sky); }
+.primary { inline-size: 100%; margin-block-start: .5rem; background: var(--sky); border-color: var(--sky); color: var(--ink); font-weight: 600; }
+.primary:hover { background: #bad2f8; }
+.primary:disabled { opacity: .7; cursor: wait; }
+.error { margin: 0 0 1.25rem; padding: .7rem .9rem; border: 1px solid var(--error); border-radius: 4px; color: var(--error); }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+@media (forced-colors: active) { form, input, button, .error { border: 1px solid CanvasText; } }

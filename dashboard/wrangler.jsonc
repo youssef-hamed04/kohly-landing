@@ -3,9 +3,8 @@
   "name": "orbita-dashboard",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
-  // Served at https://orbita-dashboard.<account>.workers.dev, protected by Cloudflare Access.
   "workers_dev": true,
-  // Per-version preview URLs are not needed; keep only the protected address.
+  // Per-version preview URLs are not needed; keep only the main address.
   "preview_urls": false,
   "build": { "command": "node build-ui.mjs" },
   "vars": {
@@ -13,11 +12,14 @@
     "GITHUB_BRANCH": "main",
     "DEPLOY_WORKFLOW": "deploy.yml",
     "COMMIT_NAME": "Orbita dashboard",
-    "COMMIT_EMAIL": "115590646+youssef-hamed04@users.noreply.github.com",
-    // Audience tag of the Cloudflare Access application protecting this Worker.
-    // Until it is set, the Worker refuses every request.
-    "POLICY_AUD": ""
+    "COMMIT_EMAIL": "115590646+youssef-hamed04@users.noreply.github.com"
   },
-  // GITHUB_TOKEN is a secret: set it with `npx wrangler secret put GITHUB_TOKEN`.
+  // Sign-in attempts: at most 5 a minute per address and per email.
+  "ratelimits": [
+    { "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // Secrets (never in this file):
+  //   USERS, SESSION_SECRET  – set by `node users.mjs add <email>`
+  //   GITHUB_TOKEN           – `npx wrangler secret put GITHUB_TOKEN`
   "observability": { "enabled": true }
 }
