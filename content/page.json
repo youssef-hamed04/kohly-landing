@@ -1,11 +1,11 @@
 {
   "ar": {
     "seo": {
-      "title": "أوربيتا | استوديو تصميم وتطوير مواقع وتطبيقات",
-      "description": "أوربيتا استوديو رقمي يجمع الهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع والتطبيقات في فريق واحد، من أول رسمة حتى الإطلاق.",
-      "share_alt": "شعار أوربيتا بجانب ثلاث طبقات للهوية والتجربة والكود، يدور حولها مدار عليه أيقونات الخدمات",
+      "title": "{الاسم} | استوديو تصميم وتطوير مواقع وتطبيقات",
+      "description": "{الاسم} استوديو رقمي يجمع الهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع والتطبيقات في فريق واحد، من أول رسمة حتى الإطلاق.",
+      "share_alt": "شعار {الاسم} بجانب ثلاث طبقات للهوية والتجربة والكود، يدور حولها مدار عليه أيقونات الخدمات",
       "share_image": "/assets/img/og-ar.png",
-      "organization_description": "أوربيتا استوديو رقمي للهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع وتطبيقات الموبايل."
+      "organization_description": "{الاسم} استوديو رقمي للهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع وتطبيقات الموبايل."
     },
     "brand_name": "مدار",
     "navigation": {
@@ -24,7 +24,7 @@
         "نصمّمها،",
         "ونبنيها."
       ],
-      "lead": "أوربيتا استوديو رقمي يجمع الهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع والتطبيقات في فريق واحد، من أول رسمة حتى الإطلاق.",
+      "lead": "{الاسم} استوديو رقمي يجمع الهوية البصرية وتصاميم السوشيال ميديا وتجربة المستخدم وتطوير المواقع والتطبيقات في فريق واحد، من أول رسمة حتى الإطلاق.",
       "primary": "احجز مكالمة مجانية",
       "secondary": "تعرّف على خدماتنا",
       "visual_label": "ثلاث طبقات: الهوية والتجربة والكود",
@@ -91,7 +91,7 @@
     },
     "footer": {
       "tagline": "استوديو رقمي للهوية البصرية وتجربة المستخدم وتطوير المواقع والتطبيقات.",
-      "copyright": "أوربيتا. جميع الحقوق محفوظة."
+      "copyright": "{الاسم}. جميع الحقوق محفوظة."
     },
     "messages": {
       "success": "تم إرسال طلبك. سنرد عليك خلال يوم عمل.",
@@ -107,7 +107,7 @@
       ]
     },
     "not_found": {
-      "title": "الصفحة غير موجودة | أوربيتا",
+      "title": "الصفحة غير موجودة | {الاسم}",
       "heading": "هذه الصفحة غير موجودة",
       "text": "ربما تغيّر الرابط أو كُتب بشكل خاطئ. ابدأ من الصفحة الرئيسية لتتصفّح خدماتنا.",
       "home": "الصفحة الرئيسية"
@@ -115,11 +115,11 @@
   },
   "en": {
     "seo": {
-      "title": "Orbita | Design & development studio",
-      "description": "Orbita is a digital studio that brings brand identity, social media design, UX design, and web and mobile development into one team, from the first sketch to launch.",
-      "share_alt": "The Orbita logo beside three layers for brand, UX and code, circled by an orbit of service icons",
+      "title": "{name} | Design & development studio",
+      "description": "{name} is a digital studio that brings brand identity, social media design, UX design, and web and mobile development into one team, from the first sketch to launch.",
+      "share_alt": "The {name} logo beside three layers for brand, UX and code, circled by an orbit of service icons",
       "share_image": "/assets/img/og-en.png",
-      "organization_description": "Orbita is a digital studio for brand identity, social media design, UX design, websites and mobile apps."
+      "organization_description": "{name} is a digital studio for brand identity, social media design, UX design, websites and mobile apps."
     },
     "brand_name": "Madar",
     "navigation": {
@@ -138,7 +138,7 @@
         "Design it.",
         "Build it."
       ],
-      "lead": "Orbita is a digital studio that brings brand identity, social media design, UX design, and web and mobile development into one team, from the first sketch to launch.",
+      "lead": "{name} is a digital studio that brings brand identity, social media design, UX design, and web and mobile development into one team, from the first sketch to launch.",
       "primary": "Book a free call",
       "secondary": "See our services",
       "visual_label": "Three layers: brand, UX and code",
@@ -205,7 +205,7 @@
     },
     "footer": {
       "tagline": "A digital studio for brand identity, UX design, and web and mobile development.",
-      "copyright": "Orbita. All rights reserved."
+      "copyright": "{name}. All rights reserved."
     },
     "messages": {
       "success": "Request sent. We'll reply within one business day.",
@@ -221,7 +221,7 @@
       ]
     },
     "not_found": {
-      "title": "Page not found | Orbita",
+      "title": "Page not found | {name}",
       "heading": "This page doesn’t exist",
       "text": "The link may have changed or been mistyped. Start from the home page to see our services.",
       "home": "English home page"

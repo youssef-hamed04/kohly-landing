@@ -11,7 +11,7 @@
     "GITHUB_REPO": "youssef-hamed04/kohly-landing",
     "GITHUB_BRANCH": "main",
     "DEPLOY_WORKFLOW": "deploy.yml",
-    "COMMIT_NAME": "Orbita dashboard",
+    "COMMIT_NAME": "Madar dashboard",
     "COMMIT_EMAIL": "115590646+youssef-hamed04@users.noreply.github.com"
   },
   // Sign-in attempts: at most 5 a minute per address and per email.

@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { icons } from './icons.mjs';
-import { renderPage, render404, renderText } from './render.mjs';
+import { renderPage, render404, renderText, resolveNames } from './render.mjs';
 import { validateContent } from './validate.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,6 +16,7 @@ export async function build({ contentDir = resolve(root, 'content'), outputDir =
     catch (error) { throw new Error(`${name}.json: ${error.message}`); }
   }
   validateContent(data, icons);
+  const site = resolveNames(data);
   const templates = {};
   for (const name of ['page.html', '404.html', 'sitemap.xml', 'robots.txt']) {
     templates[name] = await readFile(resolve(root, 'scripts/templates', name), 'utf8');
@@ -23,9 +24,9 @@ export async function build({ contentDir = resolve(root, 'content'), outputDir =
   const buildDate = new Date().toISOString().slice(0, 10);
   // Render everything before replacing the previous successful output.
   const files = {
-    'index.html': renderPage(templates['page.html'], data, 'ar'),
-    'en/index.html': renderPage(templates['page.html'], data, 'en'),
-    '404.html': render404(templates['404.html'], data),
+    'index.html': renderPage(templates['page.html'], site, 'ar'),
+    'en/index.html': renderPage(templates['page.html'], site, 'en'),
+    '404.html': render404(templates['404.html'], site),
     'sitemap.xml': renderText(templates['sitemap.xml'], { site_url: data.settings.site_url, build_date: buildDate }),
     'robots.txt': renderText(templates['robots.txt'], { site_url: data.settings.site_url }, false),
     '.nojekyll': '',

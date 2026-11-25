@@ -48,6 +48,26 @@ function logo(settings, page, lang, absolute = false) {
 const colorStyle = settings => `<style>:root{${Object.entries(settings.colors).map(([key, value]) => `--${key.replaceAll('_', '-')}:${value};`).join('')}}</style>`;
 const faviconType = settings => /\.svg(?:[?#]|$)/i.test(safeURL(settings.favicon)) ? ' type="image/svg+xml"' : '';
 
+// The company name is written once (page.<lang>.brand_name). Any text can say
+// {الاسم} or {name} to use it, and an empty logo wordmark uses the English name.
+const NAME = /\{(?:الاسم|name)\}/g;
+function withName(value, name) {
+  if (typeof value === 'string') return value.replace(NAME, name);
+  if (Array.isArray(value)) return value.map((item) => withName(item, name));
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withName(v, name)]));
+  return value;
+}
+export function resolveNames({ settings, page, services, projects }) {
+  const name = { ar: page.ar.brand_name, en: page.en.brand_name };
+  const localized = (item) => ({ ...item, ar: withName(item.ar, name.ar), en: withName(item.en, name.en) });
+  return {
+    settings: { ...settings, wordmark: settings.wordmark || name.en },
+    page: { ar: withName(page.ar, name.ar), en: withName(page.en, name.en) },
+    services: services.map(localized),
+    projects: projects.map(localized),
+  };
+}
+
 // Only these renderer-owned fragments bypass escaping. No content can supply markup.
 function interpolate(template, values, fragments) {
   return template.replace(/{{([\w.]+)}}/g, (_, key) => {

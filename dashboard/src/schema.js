@@ -39,14 +39,14 @@ export const sections = [
         title: 'اسم الشركة',
         file: 'page',
         fields: [
-          { key: 'brand_name', label: 'اسم الشركة', type: 'text', hint: 'يظهر في نصوص الصفحة وعنوانها، مثل أوربيتا وOrbita.' },
+          { key: 'brand_name', label: 'اسم الشركة', type: 'text', hint: 'اكتبه هنا مرة واحدة. أي نص في اللوحة فيه {الاسم} (أو {name} في الإنجليزي) يظهر فيه اسم الشركة تلقائيًا، وكذلك الشعار المكتوب لو تركته فارغًا.' },
         ],
       },
       {
         title: 'الشعار',
         file: 'settings',
         fields: [
-          { key: 'wordmark', label: 'اسم الشعار المكتوب', type: 'text', hint: 'يظهر بجانب رمز المدار عندما لا توجد صورة شعار.' },
+          { key: 'wordmark', label: 'اسم الشعار المكتوب', type: 'text', optional: true, hint: 'اختياري. يظهر بجانب رمز المدار عندما لا توجد صورة شعار. لو تركته فارغًا يظهر اسم الشركة بالإنجليزي.' },
           { key: 'logo_image', label: 'صورة الشعار', type: 'image', optional: true, hint: 'اختياري. ارفع الشعار الكامل (SVG أو PNG بخلفية شفافة). يظهر بارتفاع 32 بكسل.' },
         ],
       },
@@ -289,6 +289,7 @@ export const sections = [
         title: 'جوجل ومعاينة الروابط',
         file: 'page',
         path: ['seo'],
+        hint: 'اكتب {الاسم} (أو {name} في الإنجليزي) في أي نص ليظهر مكانه اسم الشركة.',
         fields: [
           { key: 'title', label: 'عنوان الصفحة', type: 'text', hint: 'يظهر في تبويب المتصفح ونتائج جوجل.' },
           { key: 'description', label: 'وصف الصفحة', type: 'textarea', hint: 'يظهر تحت العنوان في نتائج جوجل. جملة أو جملتان.' },

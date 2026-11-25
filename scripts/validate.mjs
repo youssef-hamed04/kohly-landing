@@ -19,7 +19,9 @@ function strings(value, path, min = 0) { array(value, path, min); value.forEach(
 function keys(value, names, path) { object(value, path); for (const key of names.split(' ')) string(value[key], `${path}.${key}`); }
 
 export function validateContent({ settings: s, page, services, projects }, icons) {
-  keys(s, 'site_url wordmark', 'settings');
+  keys(s, 'site_url', 'settings');
+  // Optional: empty means the English company name.
+  string(s.wordmark, 'settings.wordmark', true);
   let url;
   try { url = new URL(s.site_url); } catch { fail('settings.site_url', 'expected an absolute http(s) URL'); }
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash || !s.site_url.endsWith('/') || /[\s\\]/.test(s.site_url)) fail('settings.site_url', 'use an http(s) base URL ending in /, without credentials, query or fragment');
