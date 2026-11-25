@@ -31,28 +31,45 @@ function putSecret(name, value) {
   if (result.status !== 0) throw new Error(`Could not save ${name} on Cloudflare. Run \`npx wrangler login\` and try again.`);
 }
 
-// Reads a line without echoing it.
+// Reads a line without echoing it. Input can arrive one key at a time or as a
+// whole pasted chunk, so it is processed character by character; anything typed
+// after Enter is kept for the next question.
+let leftover = '';
 function askHidden(prompt) {
   return new Promise((resolvePromise) => {
     process.stdout.write(prompt);
     const stdin = process.stdin;
-    stdin.setRawMode?.(true);
-    stdin.resume();
-    stdin.setEncoding('utf8');
     let value = '';
-    const onData = (char) => {
-      if (char === '\r' || char === '\n') {
-        stdin.setRawMode?.(false); stdin.pause(); stdin.off('data', onData);
-        process.stdout.write('\n'); resolvePromise(value);
-      } else if (char === '\u0003') {
-        process.stdout.write('\n'); process.exit(130);
-      } else if (char === '\u007f' || char === '\b') {
-        value = value.slice(0, -1);
-      } else {
-        value += char;
-      }
+    const finish = (rest) => {
+      leftover = rest;
+      stdin.off('data', onData);
+      stdin.setRawMode?.(false);
+      stdin.pause();
+      process.stdout.write('\n');
+      resolvePromise(value);
     };
+    const consume = (text) => {
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        if (char === '\r' || char === '\n') {
+          // Treat "\r\n" as one Enter.
+          const next = text[i + 1] === '\n' && char === '\r' ? i + 2 : i + 1;
+          finish(text.slice(next));
+          return true;
+        }
+        if (char === '\u0003') { process.stdout.write('\n'); process.exit(130); }
+        if (char === '\u007f' || char === '\b') value = value.slice(0, -1);
+        else if (char >= ' ') value += char;
+      }
+      return false;
+    };
+    const onData = (chunk) => { consume(chunk); };
+    if (consume(leftover)) return;
+    leftover = '';
+    stdin.setRawMode?.(true);
+    stdin.setEncoding('utf8');
     stdin.on('data', onData);
+    stdin.resume();
   });
 }
 
@@ -64,9 +81,13 @@ if (command === 'list') {
   const emails = Object.keys(state.users);
   console.log(emails.length ? emails.join('\n') : 'No users yet. Add one with: node users.mjs add you@example.com');
 } else if (command === 'add' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-  const password = await askHidden(`Password for ${email} (at least ${MIN_LENGTH} characters): `);
+  // add-user.ps1 asks for the password with PowerShell's hidden input and hands
+  // it over in this variable; it is removed before anything else is started.
+  const handedOver = process.env.ORBITA_NEW_PASSWORD;
+  delete process.env.ORBITA_NEW_PASSWORD;
+  const password = handedOver ?? await askHidden(`Password for ${email} (at least ${MIN_LENGTH} characters): `);
   if (password.length < MIN_LENGTH) { console.error(`The password must be at least ${MIN_LENGTH} characters.`); process.exit(1); }
-  if (await askHidden('Type it again: ') !== password) { console.error('The two passwords do not match.'); process.exit(1); }
+  if (handedOver === undefined && await askHidden('Type it again: ') !== password) { console.error('The two passwords do not match.'); process.exit(1); }
   const salt = randomBytes(16);
   const hash = await hashPassword(password, salt, ITERATIONS);
   state.users[email] = { salt: salt.toString('base64'), hash: Buffer.from(hash).toString('base64'), iterations: ITERATIONS };

@@ -6,3 +6,4 @@ dashboard/.wrangler/
 dashboard/.dev.vars
 dashboard/.users.json
 dashboard/src/ui-bundle.js
+dashboard/.add-user-status.txt
