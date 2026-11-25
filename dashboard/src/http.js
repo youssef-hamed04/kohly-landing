@@ -35,7 +35,9 @@ export function withSecurityHeaders(response) {
   const headers = new Headers(response.headers);
   headers.set('content-security-policy', CSP);
   headers.set('x-content-type-options', 'nosniff');
-  headers.set('referrer-policy', 'no-referrer');
+  // Not "no-referrer": with it, browsers send `Origin: null` on form posts, and
+  // the same-origin checks below would refuse the sign-in form.
+  headers.set('referrer-policy', 'same-origin');
   headers.set('x-frame-options', 'DENY');
   headers.set('cross-origin-opener-policy', 'same-origin');
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
@@ -49,13 +51,18 @@ export function redirect(location, headers = {}) {
   return withSecurityHeaders(new Response(null, { status: 303, headers: { location, 'cache-control': 'no-store', ...headers } }));
 }
 
-// Sign-in and sign-out forms post from the dashboard's own pages only.
-export const isSameOrigin = (request) => request.headers.get('origin') === new URL(request.url).origin;
+// Sign-in and sign-out forms post from the dashboard's own pages only. The
+// browser says so with the Origin header, or with Sec-Fetch-Site, which pages
+// on other sites cannot set either.
+export function isSameOrigin(request) {
+  const origin = request.headers.get('origin');
+  if (origin && origin !== 'null') return origin === new URL(request.url).origin;
+  return request.headers.get('sec-fetch-site') === 'same-origin';
+}
 
 // Writes must come from the dashboard page itself: same origin, plus a custom
 // header that a cross-site form or image request cannot send.
 export function isTrustedWrite(request) {
   if (request.method === 'GET' || request.method === 'HEAD') return true;
-  const origin = request.headers.get('origin');
-  return origin === new URL(request.url).origin && request.headers.get('x-orbita-dashboard') === '1';
+  return isSameOrigin(request) && request.headers.get('x-orbita-dashboard') === '1';
 }
