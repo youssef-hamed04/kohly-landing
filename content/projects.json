@@ -1,50 +1,114 @@
 [
   {
     "ar": {
-      "image": "",
-      "link": "",
-      "title": "اسم المشروع",
-      "category": "هوية بصرية",
-      "image_alt": ""
+      "title": "Student Center",
+      "category": "منصة تعليمية: تطبيق موبايل وموقع ولوحة تحكم",
+      "image": "/assets/uploads/project-student-center.webp",
+      "image_alt": "شاشة تسجيل الدخول في موقع منصة Student Center",
+      "link": "https://student-web-gray.vercel.app"
     },
     "en": {
-      "image": "",
-      "link": "",
-      "title": "Project name",
-      "category": "Brand identity",
-      "image_alt": ""
+      "title": "Student Center",
+      "category": "Learning platform: mobile app, web app and admin dashboard",
+      "image": "/assets/uploads/project-student-center.webp",
+      "image_alt": "The sign-in screen of the Student Center web app",
+      "link": "https://student-web-gray.vercel.app"
     }
   },
   {
     "ar": {
-      "image": "",
-      "link": "",
-      "title": "اسم المشروع",
-      "category": "تصميم وتطوير موقع",
-      "image_alt": ""
+      "title": "أحمد مختار",
+      "category": "موقع أعمال لمصمم مع لوحة تحكم للمحتوى",
+      "image": "/assets/uploads/project-ahmed-mokhtar.webp",
+      "image_alt": "الصفحة الرئيسية لموقع المصمم أحمد مختار",
+      "link": "https://ahmed-mokhtar-portfolio.vercel.app"
     },
     "en": {
-      "image": "",
-      "link": "",
-      "title": "Project name",
-      "category": "Website design & build",
-      "image_alt": ""
+      "title": "Ahmed Mokhtar",
+      "category": "Designer portfolio with a content dashboard",
+      "image": "/assets/uploads/project-ahmed-mokhtar.webp",
+      "image_alt": "The home page of designer Ahmed Mokhtar's portfolio",
+      "link": "https://ahmed-mokhtar-portfolio.vercel.app"
     }
   },
   {
     "ar": {
-      "image": "",
-      "link": "",
-      "title": "اسم المشروع",
-      "category": "تطبيق موبايل",
-      "image_alt": ""
+      "title": "كشكول",
+      "category": "تطبيق ويب للمدرسين: الحضور والمصروفات والدرجات",
+      "image": "/assets/uploads/project-kashkool.webp",
+      "image_alt": "ثلاث شاشات من تطبيق كشكول: المصروفات وكشف الحضور ولوحة اليوم",
+      "link": ""
     },
     "en": {
-      "image": "",
-      "link": "",
-      "title": "Project name",
-      "category": "Mobile app",
-      "image_alt": ""
+      "title": "Kashkool",
+      "category": "Web app for teachers: attendance, fees and grades",
+      "image": "/assets/uploads/project-kashkool.webp",
+      "image_alt": "Three Kashkool screens: fees, the attendance check and the day overview",
+      "link": ""
+    }
+  },
+  {
+    "ar": {
+      "title": "شفاء",
+      "category": "تصميم واجهات تطبيق صحي بالعربي",
+      "image": "/assets/uploads/project-shifaa.webp",
+      "image_alt": "ثلاث شاشات من تطبيق شفاء: البداية والرئيسية وحجز موعد",
+      "link": ""
+    },
+    "en": {
+      "title": "Shifaa",
+      "category": "UI/UX design for an Arabic health app",
+      "image": "/assets/uploads/project-shifaa.webp",
+      "image_alt": "Three Shifaa screens: onboarding, home and booking an appointment",
+      "link": ""
+    }
+  },
+  {
+    "ar": {
+      "title": "Cartify",
+      "category": "متجر إلكتروني مع خزانة ذكية للمرتجعات",
+      "image": "/assets/uploads/project-cartify.webp",
+      "image_alt": "الصفحة الرئيسية لمتجر Cartify",
+      "link": ""
+    },
+    "en": {
+      "title": "Cartify",
+      "category": "Online store with a smart returns locker",
+      "image": "/assets/uploads/project-cartify.webp",
+      "image_alt": "The Cartify store home page",
+      "link": ""
+    }
+  },
+  {
+    "ar": {
+      "title": "TastyGo",
+      "category": "تصميم واجهات تطبيق توصيل طعام",
+      "image": "/assets/uploads/project-tastygo.webp",
+      "image_alt": "ثلاث شاشات من تطبيق TastyGo: الرئيسية وصفحة المطعم وتتبع الطلب",
+      "link": ""
+    },
+    "en": {
+      "title": "TastyGo",
+      "category": "UI/UX design for a food delivery app",
+      "image": "/assets/uploads/project-tastygo.webp",
+      "image_alt": "Three TastyGo screens: home, a restaurant page and order tracking",
+      "link": ""
+    }
+  },
+  {
+    "ar": {
+      "title": "Ghar Sheet",
+      "category": "تقدير أسعار الشقق بتعلّم الآلة",
+      "image": "/assets/uploads/project-ghar-sheet.webp",
+      "image_alt": "نموذج تقدير سعر الشقة في موقع Ghar Sheet",
+      "link": "https://ghar-sheet.vercel.app"
+    },
+    "en": {
+      "title": "Ghar Sheet",
+      "category": "Flat price estimates with machine learning",
+      "image": "/assets/uploads/project-ghar-sheet.webp",
+      "image_alt": "The flat price estimate form on Ghar Sheet",
+      "link": "https://ghar-sheet.vercel.app"
     }
   }
 ]
