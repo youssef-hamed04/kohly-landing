@@ -34,8 +34,9 @@ try {
     assert.ok(html.includes('id="service-6"') && !html.includes('id="service-7"'));
     assert.ok(html.includes(`<img src="${prefix}assets/img/og-en.png" alt="Image &quot;alt&quot; &lt;safe&gt;" width="640" height="480" loading="lazy" decoding="async">`));
     assert.ok(html.includes('<a href="https://example.org/project?a=1&amp;b=2">'));
-    assert.equal((html.match(/<img src="[^"]*" alt="[^"]*" height="32">/g) || []).length, 2);
-    assert.ok(html.includes(`alt="${page[lang].brand_name}" height="32"`));
+    // A logo file in the repository carries its real size (icon-512.png is 512 by 512).
+    assert.equal((html.match(/<img src="[^"]*" alt="[^"]*" width="512" height="512">/g) || []).length, 2);
+    assert.ok(html.includes(`alt="${page[lang].brand_name}" width="512" height="512"`));
     assert.ok(html.includes('data-endpoint="https://example.org/form"'));
     assert.ok(html.includes('https://example.org/studio/assets/img/og-'));
     assert.ok(!html.includes('youssef-hamed04.github.io'));
@@ -43,7 +44,7 @@ try {
   }
   assert.ok((await output('404.html')).includes('<img src="https://example.org/studio/assets/img/icon-512.png"'));
   assert.ok((await output('robots.txt')).includes('https://example.org/studio/sitemap.xml'));
-  console.log('PASS variants: project image/link, added/reordered video service, color, logo, domain, endpoint, social JSON-LD.');
+  console.log('PASS variants: project image/link, added/reordered video service, color, logo and its size, domain, endpoint, social JSON-LD.');
 
   await save('projects', []);
   await build({ contentDir: fixture });

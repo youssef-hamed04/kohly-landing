@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { icons } from './icons.mjs';
+import { imageSize } from './image-size.mjs';
 import { renderPage, render404, renderText, resolveNames } from './render.mjs';
 import { validateContent } from './validate.mjs';
 
@@ -17,6 +18,13 @@ export async function build({ contentDir = resolve(root, 'content'), outputDir =
   }
   validateContent(data, icons);
   const site = resolveNames(data);
+  // A logo file in this repository gets its real size, so the header does not shift as it loads.
+  // A missing or unreadable file only loses the size; it does not stop the site from publishing.
+  const logoPath = site.settings.logo_image.trim();
+  if (/^\/?assets\//.test(logoPath) && !logoPath.includes('..')) {
+    try { site.settings.logo_size = imageSize(await readFile(resolve(root, logoPath.replace(/^\//, '')))); }
+    catch (error) { console.warn(`settings.logo_image: ${error.message}`); }
+  }
   const templates = {};
   for (const name of ['page.html', '404.html', 'sitemap.xml', 'robots.txt']) {
     templates[name] = await readFile(resolve(root, 'scripts/templates', name), 'utf8');

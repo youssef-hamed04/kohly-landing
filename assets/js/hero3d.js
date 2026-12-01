@@ -121,7 +121,8 @@ async function initHero() {
     construction.add(dashed);
   }
   root.add(construction);
-  const grid = new THREE.GridHelper(14, 28, navy600, 0x13265A);
+  // Floor lines in the site's colors: brand line color, then the alternate-section color.
+  const grid = new THREE.GridHelper(14, 28, navy600, new THREE.Color(theme.getPropertyValue('--navy-900').trim() || 0x13265A));
   grid.position.y = -.6;
   grid.material.transparent = true;
   grid.material.opacity = .35;

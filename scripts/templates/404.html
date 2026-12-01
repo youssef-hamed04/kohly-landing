@@ -11,25 +11,24 @@
 <link rel="apple-touch-icon" href="{{app_icon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #060D20; --navy-800: #10224A; --navy-600: #1C3F79; --line-strong: #6A8FD0; --sky: #9DBEF3;
-    --text-light: #EEF2FC; --muted-light: #A9B6D3;
-    --display: Alexandria, "Segoe UI", Tahoma, system-ui, sans-serif;
-    --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --ink: #150D4E; --navy-800: #251B7C; --navy-600: #401B86; --line-strong: #8F82D8; --sky: #E8E4F8;
+    --text-light: #F7F5FD; --muted-light: #C4BCE9;
+    --display: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --body: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, system-ui, sans-serif;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; min-block-size: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--ink); color: var(--text-light); font-family: var(--body); line-height: 1.75; }
+  body { margin: 0; min-block-size: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--ink); color: var(--text-light); font-family: var(--body); font-weight: 500; line-height: 1.75; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
   .bar { border-block-end: 1px solid var(--navy-600); padding-block: 1rem; padding-inline: clamp(1rem, 4vw, 2.5rem); }
-  .logo { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 48px; font: 700 1rem var(--display); text-decoration: none; }
-  .logo svg { inline-size: 28px; block-size: 28px; }
-  .logo img { block-size: 32px; inline-size: auto; }
+  .logo { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 48px; font: 700 1.5rem var(--display); text-decoration: none; }
+  .logo img { block-size: 44px; inline-size: auto; }
   main { position: relative; isolation: isolate; display: grid; align-content: center; justify-items: center; gap: 2.5rem; padding-block: 3rem; padding-inline: clamp(1rem, 4vw, 2.5rem); text-align: center; }
-  main::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgb(157 190 243 / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(157 190 243 / .06) 1px, transparent 1px); background-size: 24px 24px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%); }
+  main::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(color-mix(in srgb, var(--sky) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--sky) 6%, transparent) 1px, transparent 1px); background-size: 24px 24px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%); }
   .lost { inline-size: min(16rem, 70vw); block-size: auto; color: var(--sky); }
   .copy { display: grid; gap: .75rem; justify-items: center; max-inline-size: 34rem; }
   h1, h2 { margin: 0; font-family: var(--display); text-wrap: balance; }
@@ -37,7 +36,7 @@
   h2 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.4; }
   p { margin: 0; color: var(--muted-light); text-wrap: pretty; }
   .copy[lang="en"] { line-height: 1.6; padding-block-start: 2rem; border-block-start: 1px solid var(--navy-600); }
-  .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 48px; margin-block-start: .5rem; padding-block: .65rem; padding-inline: 1.3rem; border: 1.5px solid var(--sky); border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 48px; margin-block-start: .5rem; padding-block: .65rem; padding-inline: 1.3rem; border: 1.5px solid var(--sky); border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 700; text-decoration: none; }
   .button.secondary { background: transparent; color: var(--text-light); }
   .button:hover { background: var(--text-light); color: var(--ink); }
   @media (prefers-reduced-motion: no-preference) { .button { transition: color .15s, background-color .15s; } }
@@ -54,7 +53,7 @@
   <svg class="lost" viewBox="0 0 240 140" fill="none" aria-hidden="true">
     <ellipse cx="110" cy="74" rx="92" ry="34" transform="rotate(-12 110 74)" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 6"/>
     <circle cx="110" cy="74" r="24" stroke="currentColor" stroke-width="3"/>
-    <circle cx="214" cy="22" r="9" fill="#10224A" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="214" cy="22" r="9" fill="#251B7C" stroke="currentColor" stroke-width="1.5"/>
     <path d="M196 32 186 37" stroke="currentColor" stroke-opacity=".5" stroke-linecap="round"/>
   </svg>
   <div class="copy">

@@ -36,13 +36,12 @@ export function renderText(template, values, escape = true) {
   });
 }
 
-const logoMark = '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="5.75" stroke="currentColor" stroke-width="2.5"/><path class="orbit" d="M2.48 18.75A12.5 6.5 -25 1 0 20.07 6.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-
 function logo(settings, page, lang, absolute = false) {
   const src = media(settings.logo_image, settings, lang, absolute);
-  if (src) return `<img src="${escapeHTML(src)}" alt="${escapeHTML(page.brand_name)}" height="32">`;
-  const mark = absolute ? logoMark.replace(' class="orbit"', '').replace(/stroke="currentColor"(?= stroke-width="2")/, `stroke="${settings.colors.sky}"`) : logoMark;
-  return mark + (lang === 'ar' ? `<span lang="en">${escapeHTML(settings.wordmark)}</span>` : escapeHTML(settings.wordmark));
+  const size = settings.logo_size ? ` width="${settings.logo_size.width}" height="${settings.logo_size.height}"` : ' height="44"';
+  if (src) return `<img src="${escapeHTML(src)}" alt="${escapeHTML(page.brand_name)}"${size}>`;
+  // Without a logo image the name is written out as text.
+  return lang === 'ar' ? `<span lang="en">${escapeHTML(settings.wordmark)}</span>` : escapeHTML(settings.wordmark);
 }
 
 const colorStyle = settings => `<style>:root{${Object.entries(settings.colors).map(([key, value]) => `--${key.replaceAll('_', '-')}:${value};`).join('')}}</style>`;
@@ -127,7 +126,7 @@ export function renderPage(template, data, lang) {
 
 export function render404(template, { settings: s, page }) {
   // Preserve seed markup but use configured colors in its standalone CSS and SVG.
-  const defaults = { ink: '#060D20', navy_800: '#10224A', navy_600: '#1C3F79', line_strong: '#6A8FD0', sky: '#9DBEF3' };
+  const defaults = { ink: '#150D4E', navy_800: '#251B7C', navy_600: '#401B86', line_strong: '#8F82D8', sky: '#E8E4F8' };
   for (const [key, value] of Object.entries(defaults)) template = template.replaceAll(value, s.colors[key]);
   return interpolate(template, {
     ...page, site_url: s.site_url, ink: s.colors.ink,

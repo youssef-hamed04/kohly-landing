@@ -1,19 +1,19 @@
 {
   "site_url": "https://youssef-hamed04.github.io/kohly-landing/",
   "wordmark": "",
-  "logo_image": "",
-  "favicon": "/assets/img/favicon.svg",
+  "logo_image": "/assets/brand/logo-white.webp",
+  "favicon": "/assets/brand/favicon.png",
   "app_icon": "/assets/img/apple-touch-icon.png",
   "organization_icon": "/assets/img/icon-512.png",
   "colors": {
-    "ink": "#060D20",
-    "navy_900": "#0A1630",
-    "navy_800": "#10224A",
-    "navy_600": "#1C3F79",
-    "line_strong": "#6A8FD0",
-    "cobalt": "#2E6ECF",
-    "sky": "#9DBEF3",
-    "paper": "#F1F4FB"
+    "ink": "#150D4E",
+    "navy_900": "#181163",
+    "navy_800": "#251B7C",
+    "navy_600": "#401B86",
+    "line_strong": "#8F82D8",
+    "cobalt": "#401B86",
+    "sky": "#E8E4F8",
+    "paper": "#E8E4F8"
   },
   "contact": {
     "email": "hello@example.com",

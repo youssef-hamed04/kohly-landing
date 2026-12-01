@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { handleApi, json } from './src/api.js';
 import { FileStore } from './src/store-files.js';
 import { UI_FILES, uiResponse, withSecurityHeaders, isTrustedWrite } from './src/http.js';
+import { embedBrand } from './brand.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..');
@@ -24,7 +25,7 @@ async function route(request) {
   }
   if (UI_FILES[pathname] && request.method === 'GET') {
     const [file, type] = UI_FILES[pathname];
-    return uiResponse(await readFile(resolve(here, 'src', file)), type);
+    return uiResponse(await embedBrand(await readFile(resolve(here, 'src', file), 'utf8')), type);
   }
   // Image previews: the project's own assets.
   if (pathname.startsWith('/assets/') && types[extname(pathname).toLowerCase()]) {

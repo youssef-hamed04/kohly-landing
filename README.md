@@ -1,4 +1,4 @@
-﻿# أوربيتا — الموقع ولوحة التحكم
+﻿# مدار — الموقع ولوحة التحكم
 
 الموقع ثنائي اللغة (العربية والإنجليزية). المحتوى كله في ملفات `content/`، ويبني Node.js الصفحات الثابتة في `_site/`، ثم ينشرها GitHub Actions على GitHub Pages عند كل تغيير في فرع `main`. يلزم Node.js 22 أو أحدث. الموقع نفسه لا يحتاج أي حزم npm.
 
@@ -25,6 +25,15 @@
 لو حفظ شخص آخر تعديلات على نفس المحتوى بعد ما فتحت اللوحة، ترفض اللوحة الحفظ وتطلب إعادة التحميل، حتى لا يضيع تعديل أحد.
 
 الصور: PNG أو JPEG أو WebP أو GIF أو SVG، بحد أقصى 3 ميجابايت بعد المعالجة (SVG: 512 كيلوبايت). صور المشاريع تُحوَّل إلى WebP وتُصغَّر إلى 1600 بكسل تلقائيًا. الشعار والأيقونات وصورة المشاركة تبقى كما رُفعت.
+
+## الهوية البصرية
+
+ملفات هوية مدار في `assets/brand/`: الشعار بالأبيض (`logo-white`) للخلفيات الداكنة وبالكحلي (`logo-navy`) للفاتحة، وأيقونة المتصفح (`favicon`)، ونقشة الرمز (`pattern`) التي تظهر خلف أول الصفحة وقسم التواصل.
+
+- **الألوان:** كحلي مدار `#150D4E`، النيلي الداكن `#181163`، بنفسجي مدار `#401B86`، اللافندر الفاتح `#E8E4F8`، والأبيض. التدرج من الكحلي إلى البنفسجي.
+- **الخط:** IBM Plex Sans Arabic بوزنين فقط: 500 للنصوص و700 للعناوين.
+
+الألوان والشعار يُعدَّلان من اللوحة. لوحة التحكم وصفحة الدخول تعرضان الشعار من `assets/brand/` نفسه: أي ملف مكتوب في `dashboard/src/ui/` بالشكل `brand:اسم-الملف` يُضمَّن داخل اللوحة عند `npx wrangler deploy`. صورتا المشاركة `assets/img/og-ar.png` و`og-en.png` بمقاس 1200×630.
 
 ## التعديل على الجهاز
 
@@ -116,5 +125,7 @@ node scripts/check-variants.mjs
 Bilingual static site. Content lives in `content/*.json`; `node scripts/build.mjs` renders `_site/` with Node built-ins only, and GitHub Actions deploys it to GitHub Pages on every push to `main`.
 
 The dashboard is a Cloudflare Worker in `dashboard/` with its own email and password sign-in (PBKDF2-SHA256 hashes in the `USERS` secret, HMAC-signed `__Host-` session cookies, 5 attempts a minute per IP and per email). Manage users with `node users.mjs add|remove|list <email>`. It reads and writes `content/` and `assets/uploads/` through the GitHub API, one commit per save, and refuses a save when the content changed since it was loaded. It shows only a setup notice until the first user is added; the GitHub token is a Worker secret (`npx wrangler secret put GITHUB_TOKEN`, fine-grained, this repository only, Contents read/write and Actions read).
+
+Madar brand files (logo, icon, symbol pattern) live in `assets/brand/`. The dashboard embeds any file its UI references as `brand:<file>` when it is bundled, so it always shows the site's logo.
 
 Local editing needs neither Cloudflare nor GitHub: `node dashboard/dev.mjs` serves the dashboard at `http://127.0.0.1:8787/` and saves straight to the project files; `node scripts/dev.mjs` previews the site at `http://127.0.0.1:8000/`. Run `git pull` before local edits, since dashboard saves add commits on GitHub.
