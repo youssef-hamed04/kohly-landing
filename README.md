@@ -1,8 +1,8 @@
 ﻿# مدار — الموقع ولوحة التحكم
 
-الموقع ثنائي اللغة (العربية والإنجليزية). المحتوى كله في ملفات `content/`، ويبني Node.js الصفحات الثابتة في `_site/`، ثم ينشرها GitHub Actions على GitHub Pages عند كل تغيير في فرع `main`. يلزم Node.js 22 أو أحدث. الموقع نفسه لا يحتاج أي حزم npm.
+الموقع ثنائي اللغة (العربية والإنجليزية). المحتوى كله في ملفات `content/`، ويبني Node.js الصفحات الثابتة في `_site/`، ثم ينشرها GitHub Actions على Cloudflare Pages (مشروع `madar-digital`) عند كل تغيير في فرع `main`. يلزم Node.js 22 أو أحدث. الموقع نفسه لا يحتاج أي حزم npm.
 
-- الموقع: https://youssef-hamed04.github.io/kohly-landing/
+- الموقع: https://madar-digital.pages.dev/
 - لوحة التحكم: https://orbita-dashboard.orbita-dashboard.workers.dev
 
 ## لوحة التحكم
@@ -96,6 +96,13 @@ npx wrangler login
 
 الأمر `users.mjs` يحفظ قائمة الأعضاء (البصمات فقط) في `dashboard/.users.json` على جهازك، ولا يُرفع على Git. لو ضاع الملف، أضف كل الأعضاء من جديد.
 
+## نشر الموقع على Cloudflare Pages (مرة واحدة)
+
+1. **رمز Cloudflare:** من Cloudflare افتح My Profile → API Tokens → Create Token → Create Custom Token. اختر الصلاحية Account → Cloudflare Pages → Edit، لهذا الحساب فقط، ثم انسخ الرمز.
+2. **أسرار المستودع:** من المستودع على GitHub افتح Settings → Secrets and variables → Actions → New repository secret. أضف `CLOUDFLARE_API_TOKEN` وضع فيه الرمز، ثم أضف `CLOUDFLARE_ACCOUNT_ID` وضع فيه Account ID الذي يظهر بالأمر `npx wrangler whoami` من مجلد `dashboard`، أو في الصفحة الرئيسية للحساب في لوحة Cloudflare.
+
+لا تكتب الرمز في أي ملف. بدون هذين السرّين تفشل كل عملية نشر برسالة تذكر اسميهما.
+
 ## أماكن الملفات
 
 - `content/settings.json`: الإعدادات المشتركة بين اللغتين.
@@ -109,7 +116,7 @@ npx wrangler login
 
 ## الانتقال إلى دومين خاص
 
-غيّر **رابط الموقع** من قسم «البحث والمشاركة» في اللوحة، مع `/` في آخره، وأكمل إعداد الدومين في GitHub Pages. روابط المشاركة وبيانات جوجل وصفحة 404 وخريطة الموقع و`robots.txt` تأخذ الرابط من هذا الإعداد.
+غيّر **رابط الموقع** من قسم «البحث والمشاركة» في اللوحة، مع `/` في آخره، وأكمل إعداد الدومين من مشروع `madar-digital` في Cloudflare Pages (Custom domains). روابط المشاركة وبيانات جوجل وصفحة 404 وخريطة الموقع و`robots.txt` تأخذ الرابط من هذا الإعداد.
 
 ## الفحص
 
@@ -122,7 +129,7 @@ node scripts/check-variants.mjs
 
 ## English
 
-Bilingual static site. Content lives in `content/*.json`; `node scripts/build.mjs` renders `_site/` with Node built-ins only, and GitHub Actions deploys it to GitHub Pages on every push to `main`.
+Bilingual static site. Content lives in `content/*.json`; `node scripts/build.mjs` renders `_site/` with Node built-ins only, and GitHub Actions deploys `_site/` to the Cloudflare Pages project `madar-digital` with `wrangler pages deploy` on every push to `main`. It needs the `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
 
 The dashboard is a Cloudflare Worker in `dashboard/` with its own email and password sign-in (PBKDF2-SHA256 hashes in the `USERS` secret, HMAC-signed `__Host-` session cookies, 5 attempts a minute per IP and per email). Manage users with `node users.mjs add|remove|list <email>`. It reads and writes `content/` and `assets/uploads/` through the GitHub API, one commit per save, and refuses a save when the content changed since it was loaded. It shows only a setup notice until the first user is added; the GitHub token is a Worker secret (`npx wrangler secret put GITHUB_TOKEN`, fine-grained, this repository only, Contents read/write and Actions read).
 

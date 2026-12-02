@@ -1,5 +1,5 @@
-# Builds the site from content/ with scripts/build.mjs and publishes _site/ to GitHub Pages.
-# Runs on every push to main, including saves from the Orbita dashboard.
+# Builds the site and publishes _site/ to the Cloudflare Pages project madar-digital.
+# Runs on every push to main, including saves from the dashboard.
 name: Deploy site
 
 on:
@@ -9,16 +9,14 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One deployment at a time; a newer push waits instead of cancelling a deploy in progress.
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -26,17 +24,13 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/build.mjs
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets (see README)."
+            exit 1
+          fi
+          npx --yes wrangler@4.159.0 pages deploy _site --project-name=madar-digital --branch=main --commit-hash="$GITHUB_SHA"

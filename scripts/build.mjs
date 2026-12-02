@@ -37,7 +37,6 @@ export async function build({ contentDir = resolve(root, 'content'), outputDir =
     '404.html': render404(templates['404.html'], site),
     'sitemap.xml': renderText(templates['sitemap.xml'], { site_url: data.settings.site_url, build_date: buildDate }),
     'robots.txt': renderText(templates['robots.txt'], { site_url: data.settings.site_url }, false),
-    '.nojekyll': '',
   };
   await rm(outputDir, { recursive: true, force: true });
   await mkdir(resolve(outputDir, 'en'), { recursive: true });
